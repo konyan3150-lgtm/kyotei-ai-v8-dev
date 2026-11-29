@@ -80,7 +80,7 @@
       "20261129"
     ],
     "train_races": 1696,
-    "test_races": 1822,
+    "test_races": 1830,
     "production_changed": false,
     "interpretation": "Fit one temperature on first20 settled dates only; later dates evaluate only. No recalibration from test results, no EV purchase-rule change or automatic promotion.",
     "selected_temperature": 1,
@@ -129,14 +129,14 @@
       }
     ],
     "test_raw": {
-      "races": 1822,
-      "log_loss": 3.9280929161238785,
-      "brier": 0.9651201328987911
+      "races": 1830,
+      "log_loss": 3.9294502163533753,
+      "brier": 0.9651899226949264
     },
     "test_calibrated": {
-      "races": 1822,
-      "log_loss": 3.9280929161238785,
-      "brier": 0.9651201328987911
+      "races": 1830,
+      "log_loss": 3.9294502163533753,
+      "brier": 0.9651899226949264
     }
   },
   "variants": {
@@ -154,25 +154,25 @@
         "gap": 0.25
       }
     },
-    "captured": 3816,
+    "captured": 3823,
     "invalid": 0,
-    "settled": 3517,
-    "pending": 11,
-    "excluded": 282,
-    "st_eligible": 1164,
-    "st_missing": 2652,
-    "confident_captures": 1964,
+    "settled": 3525,
+    "pending": 7,
+    "excluded": 285,
+    "st_eligible": 1165,
+    "st_missing": 2658,
+    "confident_captures": 1965,
     "arms": {
       "st": {
         "st_0": {
-          "races": 1091,
+          "races": 1092,
           "hits": 377,
-          "investment": 654600,
+          "investment": 655200,
           "payout": 495040,
-          "hit_rate": 0.34555453712190654,
-          "roi": 0.756248090436908,
+          "hit_rate": 0.34523809523809523,
+          "roi": 0.7555555555555555,
           "risk": {
-            "profit": -159560,
+            "profit": -160160,
             "max_consecutive_misses": 17,
             "max_drawdown": 173500,
             "worst_day_profit": -12150,
@@ -233,21 +233,22 @@
               "20261125": -6550,
               "20261126": 5750,
               "20261127": -480,
-              "20261128": -3000
+              "20261128": -3000,
+              "20261129": -600
             },
             "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
             "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
           }
         },
         "st_12_5": {
-          "races": 1091,
+          "races": 1092,
           "hits": 376,
-          "investment": 654600,
+          "investment": 655200,
           "payout": 490460,
-          "hit_rate": 0.3446379468377635,
-          "roi": 0.7492514512679499,
+          "hit_rate": 0.3443223443223443,
+          "roi": 0.7485653235653236,
           "risk": {
-            "profit": -164140,
+            "profit": -164740,
             "max_consecutive_misses": 17,
             "max_drawdown": 173370,
             "worst_day_profit": -12150,
@@ -308,23 +309,24 @@
               "20261125": -7450,
               "20261126": 5750,
               "20261127": -2640,
-              "20261128": -3000
+              "20261128": -3000,
+              "20261129": -600
             },
             "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
             "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
           }
         },
         "st_25": {
-          "races": 1091,
+          "races": 1092,
           "hits": 373,
-          "investment": 654600,
+          "investment": 655200,
           "payout": 486380,
-          "hit_rate": 0.34188817598533455,
-          "roi": 0.7430186373357776,
+          "hit_rate": 0.3415750915750916,
+          "roi": 0.7423382173382174,
           "risk": {
-            "profit": -168220,
+            "profit": -168820,
             "max_consecutive_misses": 17,
-            "max_drawdown": 173310,
+            "max_drawdown": 173430,
             "worst_day_profit": -11620,
             "daily_profit": {
               "20261003": 1100,
@@ -383,23 +385,24 @@
               "20261125": -7450,
               "20261126": 5750,
               "20261127": -4600,
-              "20261128": -3840
+              "20261128": -3840,
+              "20261129": -600
             },
             "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
             "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
           }
         },
         "st_50": {
-          "races": 1091,
+          "races": 1092,
           "hits": 374,
-          "investment": 654600,
+          "investment": 655200,
           "payout": 494790,
-          "hit_rate": 0.34280476626947753,
-          "roi": 0.7558661778185152,
+          "hit_rate": 0.3424908424908425,
+          "roi": 0.7551739926739927,
           "risk": {
-            "profit": -159810,
+            "profit": -160410,
             "max_consecutive_misses": 17,
-            "max_drawdown": 164900,
+            "max_drawdown": 165020,
             "worst_day_profit": -11620,
             "daily_profit": {
               "20261003": 1100,
@@ -458,7 +461,8 @@
               "20261125": -7310,
               "20261126": 5750,
               "20261127": -4600,
-              "20261128": -3840
+              "20261128": -3840,
+              "20261129": -600
             },
             "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
             "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
@@ -467,14 +471,14 @@
       },
       "budget": {
         "six_equal": {
-          "races": 3517,
-          "hits": 1253,
-          "investment": 2110200,
-          "payout": 1666020,
-          "hit_rate": 0.3562695479101507,
-          "roi": 0.7895081034972988,
+          "races": 3525,
+          "hits": 1255,
+          "investment": 2115000,
+          "payout": 1670420,
+          "hit_rate": 0.35602836879432626,
+          "roi": 0.7897966903073286,
           "risk": {
-            "profit": -444180,
+            "profit": -444580,
             "max_consecutive_misses": 16,
             "max_drawdown": 455340,
             "worst_day_profit": -32420,
@@ -536,23 +540,23 @@
               "20261126": 21040,
               "20261127": -2380,
               "20261128": -12420,
-              "20261129": 1690
+              "20261129": 1290
             },
             "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
             "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
           }
         },
         "three_equal": {
-          "races": 3517,
-          "hits": 770,
-          "investment": 2110200,
-          "payout": 1688800,
-          "hit_rate": 0.2189365936878021,
-          "roi": 0.8003032887877927,
+          "races": 3525,
+          "hits": 771,
+          "investment": 2115000,
+          "payout": 1695380,
+          "hit_rate": 0.21872340425531914,
+          "roi": 0.801598108747045,
           "risk": {
-            "profit": -421400,
+            "profit": -419620,
             "max_consecutive_misses": 29,
-            "max_drawdown": 424560,
+            "max_drawdown": 426360,
             "worst_day_profit": -35680,
             "daily_profit": {
               "20261003": -8800,
@@ -612,23 +616,23 @@
               "20261126": 2600,
               "20261127": -11880,
               "20261128": -11760,
-              "20261129": -1940
+              "20261129": -160
             },
             "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
             "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
           }
         },
         "two_equal": {
-          "races": 3517,
+          "races": 3525,
           "hits": 559,
-          "investment": 2110200,
+          "investment": 2115000,
           "payout": 1699350,
-          "hit_rate": 0.1589422803525732,
-          "roi": 0.8053028148990617,
+          "hit_rate": 0.15858156028368794,
+          "roi": 0.8034751773049645,
           "risk": {
-            "profit": -410850,
+            "profit": -415650,
             "max_consecutive_misses": 48,
-            "max_drawdown": 433410,
+            "max_drawdown": 438210,
             "worst_day_profit": -38490,
             "daily_profit": {
               "20261003": 17850,
@@ -688,23 +692,23 @@
               "20261126": -2460,
               "20261127": -10230,
               "20261128": -18810,
-              "20261129": -1110
+              "20261129": -5910
             },
             "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
             "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
           }
         },
         "confident_three_weighted": {
-          "races": 3517,
-          "hits": 937,
-          "investment": 2110200,
-          "payout": 1658540,
-          "hit_rate": 0.26642024452658514,
-          "roi": 0.7859634157899725,
+          "races": 3525,
+          "hits": 939,
+          "investment": 2115000,
+          "payout": 1662940,
+          "hit_rate": 0.2663829787234043,
+          "roi": 0.7862600472813239,
           "risk": {
-            "profit": -451660,
+            "profit": -452060,
             "max_consecutive_misses": 22,
-            "max_drawdown": 456440,
+            "max_drawdown": 458240,
             "worst_day_profit": -33750,
             "daily_profit": {
               "20261003": 640,
@@ -764,7 +768,7 @@
               "20261126": 1180,
               "20261127": -2610,
               "20261128": -15550,
-              "20261129": -1110
+              "20261129": -1510
             },
             "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
             "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
@@ -3852,31 +3856,56 @@
         }
       },
       "20261129": {
-        "st": {},
+        "st": {
+          "st_0": {
+            "races": 1,
+            "hits": 0,
+            "investment": 600,
+            "payout": 0
+          },
+          "st_12_5": {
+            "races": 1,
+            "hits": 0,
+            "investment": 600,
+            "payout": 0
+          },
+          "st_25": {
+            "races": 1,
+            "hits": 0,
+            "investment": 600,
+            "payout": 0
+          },
+          "st_50": {
+            "races": 1,
+            "hits": 0,
+            "investment": 600,
+            "payout": 0
+          }
+        },
         "budget": {
           "six_equal": {
-            "races": 6,
-            "hits": 4,
-            "investment": 3600,
-            "payout": 5290
+            "races": 14,
+            "hits": 6,
+            "investment": 8400,
+            "payout": 9690
           },
           "three_equal": {
-            "races": 6,
-            "hits": 1,
-            "investment": 3600,
-            "payout": 1660
+            "races": 14,
+            "hits": 2,
+            "investment": 8400,
+            "payout": 8240
           },
           "two_equal": {
-            "races": 6,
+            "races": 14,
             "hits": 1,
-            "investment": 3600,
+            "investment": 8400,
             "payout": 2490
           },
           "confident_three_weighted": {
-            "races": 6,
-            "hits": 1,
-            "investment": 3600,
-            "payout": 2490
+            "races": 14,
+            "hits": 3,
+            "investment": 8400,
+            "payout": 6890
           }
         }
       }
@@ -3895,8 +3924,8 @@
       "course-stats": "1260397bd64429c1abf86bcd0ad41dc6941995b00be41d356c51da3eeadaf9dd",
       "venue-stats": "e8737dbe5b882e95c92198e60fa1e83e1d38cf0753af537f986e9d7cb66dfe3e",
       "technique-stats": "1c8fa9f7d199be9b7c013eb6ceaeec45025f9341eb4ab3fbe6ee0553a1693fec",
-      "odds": "c935a1a36075c34fce981835e51b1e5ae77f1b48c51d542b0572c43d57ff8360",
-      "official-previews": "f8ca7b8561acff6f84735f15790f9473a597959beaa9590ca97638af7dfd49a9"
+      "odds": "386b584e0e63711d85628cd5cb64d48360406c68a8c9295043f906f105966d8e",
+      "official-previews": "21eeff8d01b3f7f2a577858dcc3069fe6e853805b2e4bd62d47a85f699b9a419"
     }
   },
   "policy": {
@@ -3916,24 +3945,24 @@
   },
   "value_arms": {
     "baseline": {
-      "eligible_races": 2868,
-      "bought_races": 2867,
-      "skipped_races": 1,
-      "hits": 87,
-      "hit_rate": 0.030345308685036623,
-      "investment": 1146100,
-      "payout": 926640,
-      "roi": 0.8085158363144578
-    },
-    "candidate": {
-      "eligible_races": 2868,
-      "bought_races": 2867,
+      "eligible_races": 2876,
+      "bought_races": 2875,
       "skipped_races": 1,
       "hits": 88,
-      "hit_rate": 0.03069410533658877,
-      "investment": 1146000,
-      "payout": 906360,
-      "roi": 0.790890052356021
+      "hit_rate": 0.030608695652173914,
+      "investment": 1149300,
+      "payout": 950180,
+      "roi": 0.8267467153919777
+    },
+    "candidate": {
+      "eligible_races": 2876,
+      "bought_races": 2875,
+      "skipped_races": 1,
+      "hits": 89,
+      "hit_rate": 0.030956521739130435,
+      "investment": 1149200,
+      "payout": 929900,
+      "roi": 0.8091715976331361
     }
   },
   "drift": {
@@ -3945,19 +3974,19 @@
     "status": "distribution_change_detected",
     "metrics": {
       "top_probability": {
-        "psi": 0.024106586868591028,
+        "psi": 0.037518369732271684,
         "warning": false
       },
       "inside_probability": {
-        "psi": 0.03133551634133377,
+        "psi": 0.036167496076596035,
         "warning": false
       },
       "expert_class": {
-        "psi": 0.32996409473903854,
+        "psi": 0.37904148935696713,
         "warning": true
       },
       "venue": {
-        "psi": 2.7358447704858664,
+        "psi": 2.7498306947159863,
         "warning": true
       }
     },
@@ -3967,7 +3996,7 @@
     "races_with_revisions": 1171,
     "preserved_previous_snapshots": 1386,
     "change_reasons": {
-      "first_capture": 3817,
+      "first_capture": 3824,
       "model_scores_changed": 1087,
       "odds_changed": 1256,
       "exhibition_changed": 947,
@@ -3982,31 +4011,31 @@
   },
   "diagnostics": {
     "integrity": {
-      "saved": 3535,
-      "valid": 3535,
+      "saved": 3539,
+      "valid": 3539,
       "invalid": 0,
       "errors": []
     },
     "reliability": {
       "baseline": {
         "event": "highest-score trifecta combination hits; one observation per race",
-        "races": 3518,
-        "ece": 0.017901107207460284,
+        "races": 3526,
+        "ece": 0.017891142103738617,
         "status": "descriptive",
         "bins": [
           {
             "lower": 0,
             "upper": 0.05,
-            "races": 866,
-            "predicted_probability": 0.04031476299349451,
-            "observed_hit_rate": 0.03348729792147806
+            "races": 872,
+            "predicted_probability": 0.040300559710567806,
+            "observed_hit_rate": 0.033256880733944956
           },
           {
             "lower": 0.05,
             "upper": 0.1,
-            "races": 2331,
-            "predicted_probability": 0.07127487372448409,
-            "observed_hit_rate": 0.09051909051909052
+            "races": 2333,
+            "predicted_probability": 0.0712658217167099,
+            "observed_hit_rate": 0.0904414916416631
           },
           {
             "lower": 0.1,
@@ -4040,23 +4069,23 @@
       },
       "candidate": {
         "event": "highest-score trifecta combination hits; one observation per race",
-        "races": 3518,
-        "ece": 0.017335332287166744,
+        "races": 3526,
+        "ece": 0.017326740103277054,
         "status": "descriptive",
         "bins": [
           {
             "lower": 0,
             "upper": 0.05,
-            "races": 871,
-            "predicted_probability": 0.0400913094116679,
-            "observed_hit_rate": 0.03329506314580941
+            "races": 877,
+            "predicted_probability": 0.04007791881059082,
+            "observed_hit_rate": 0.0330672748004561
           },
           {
             "lower": 0.05,
             "upper": 0.1,
-            "races": 2313,
-            "predicted_probability": 0.07154870034379426,
-            "observed_hit_rate": 0.09035884133160398
+            "races": 2315,
+            "predicted_probability": 0.07153890348882042,
+            "observed_hit_rate": 0.09028077753779698
           },
           {
             "lower": 0.1,
@@ -5402,25 +5431,25 @@
         }
       },
       "20261129": {
-        "races": 6,
+        "races": 14,
         "arms": {
           "baseline": {
-            "races": 6,
-            "hit_rate": 0.6666666666666666,
-            "investment": 3600,
-            "payout": 5290,
-            "roi": 1.4694444444444446,
-            "log_loss": 3.3376049279297284,
-            "brier": 0.9355206722388676
+            "races": 14,
+            "hit_rate": 0.42857142857142855,
+            "investment": 8400,
+            "payout": 9690,
+            "roi": 1.1535714285714285,
+            "log_loss": 3.852445165467756,
+            "brier": 0.9615571731107785
           },
           "candidate": {
-            "races": 6,
-            "hit_rate": 0.6666666666666666,
-            "investment": 3600,
-            "payout": 5290,
-            "roi": 1.4694444444444446,
-            "log_loss": 3.333972062398653,
-            "brier": 0.935054941713337
+            "races": 14,
+            "hit_rate": 0.42857142857142855,
+            "investment": 8400,
+            "payout": 9690,
+            "roi": 1.1535714285714285,
+            "log_loss": 3.8505909513239165,
+            "brier": 0.961349888491597
           }
         }
       }
@@ -5450,25 +5479,25 @@
         }
       },
       "2": {
-        "races": 165,
+        "races": 166,
         "arms": {
           "baseline": {
-            "races": 165,
-            "hit_rate": 0.24242424242424243,
-            "investment": 99000,
+            "races": 166,
+            "hit_rate": 0.24096385542168675,
+            "investment": 99600,
             "payout": 67140,
-            "roi": 0.6781818181818182,
-            "log_loss": 4.139216395929402,
-            "brier": 0.9776534101516133
+            "roi": 0.6740963855421687,
+            "log_loss": 4.139082857578616,
+            "brier": 0.9776984604848808
           },
           "candidate": {
-            "races": 165,
-            "hit_rate": 0.24242424242424243,
-            "investment": 99000,
+            "races": 166,
+            "hit_rate": 0.24096385542168675,
+            "investment": 99600,
             "payout": 67140,
-            "roi": 0.6781818181818182,
-            "log_loss": 4.140010898701681,
-            "brier": 0.9777371459014903
+            "roi": 0.6740963855421687,
+            "log_loss": 4.139958600360611,
+            "brier": 0.9777825669235853
           }
         }
       },
@@ -5542,25 +5571,25 @@
         }
       },
       "6": {
-        "races": 117,
+        "races": 118,
         "arms": {
           "baseline": {
-            "races": 117,
-            "hit_rate": 0.37606837606837606,
-            "investment": 70200,
+            "races": 118,
+            "hit_rate": 0.3728813559322034,
+            "investment": 70800,
             "payout": 64290,
-            "roi": 0.9158119658119658,
-            "log_loss": 4.131915822260444,
-            "brier": 0.9653112763815324
+            "roi": 0.9080508474576271,
+            "log_loss": 4.1314315306884115,
+            "brier": 0.9654553732684594
           },
           "candidate": {
-            "races": 117,
-            "hit_rate": 0.38461538461538464,
-            "investment": 70200,
+            "races": 118,
+            "hit_rate": 0.3813559322033898,
+            "investment": 70800,
             "payout": 65470,
-            "roi": 0.9326210826210827,
-            "log_loss": 4.132447405740997,
-            "brier": 0.965244432121888
+            "roi": 0.9247175141242938,
+            "log_loss": 4.131883054943303,
+            "brier": 0.9653852902681488
           }
         }
       },
@@ -5588,25 +5617,25 @@
         }
       },
       "8": {
-        "races": 178,
+        "races": 179,
         "arms": {
           "baseline": {
-            "races": 178,
-            "hit_rate": 0.37640449438202245,
-            "investment": 106800,
+            "races": 179,
+            "hit_rate": 0.3743016759776536,
+            "investment": 107400,
             "payout": 88700,
-            "roi": 0.8305243445692884,
-            "log_loss": 3.8237876942757447,
-            "brier": 0.9620571224173788
+            "roi": 0.8258845437616388,
+            "log_loss": 3.8290438869856653,
+            "brier": 0.9622776126172485
           },
           "candidate": {
-            "races": 178,
-            "hit_rate": 0.37640449438202245,
-            "investment": 106800,
+            "races": 179,
+            "hit_rate": 0.3743016759776536,
+            "investment": 107400,
             "payout": 88700,
-            "roi": 0.8305243445692884,
-            "log_loss": 3.822567228883302,
-            "brier": 0.96196421608221
+            "roi": 0.8258845437616388,
+            "log_loss": 3.827842683593879,
+            "brier": 0.9621856850952509
           }
         }
       },
@@ -5703,48 +5732,48 @@
         }
       },
       "13": {
-        "races": 142,
+        "races": 143,
         "arms": {
           "baseline": {
-            "races": 142,
-            "hit_rate": 0.39436619718309857,
-            "investment": 85200,
-            "payout": 71740,
-            "roi": 0.842018779342723,
-            "log_loss": 3.8176352282501758,
-            "brier": 0.9621176920586996
+            "races": 143,
+            "hit_rate": 0.3986013986013986,
+            "investment": 85800,
+            "payout": 72850,
+            "roi": 0.8490675990675991,
+            "log_loss": 3.815206526800627,
+            "brier": 0.9620854140444043
           },
           "candidate": {
-            "races": 142,
-            "hit_rate": 0.39436619718309857,
-            "investment": 85200,
-            "payout": 71740,
-            "roi": 0.842018779342723,
-            "log_loss": 3.8160603441944354,
-            "brier": 0.9620053712162906
+            "races": 143,
+            "hit_rate": 0.3986013986013986,
+            "investment": 85800,
+            "payout": 72850,
+            "roi": 0.8490675990675991,
+            "log_loss": 3.813651997366071,
+            "brier": 0.9619741975036031
           }
         }
       },
       "14": {
-        "races": 171,
+        "races": 173,
         "arms": {
           "baseline": {
-            "races": 171,
-            "hit_rate": 0.3157894736842105,
-            "investment": 102600,
-            "payout": 67560,
-            "roi": 0.6584795321637427,
-            "log_loss": 4.061102721252696,
-            "brier": 0.9710614811180566
+            "races": 173,
+            "hit_rate": 0.3179190751445087,
+            "investment": 103800,
+            "payout": 70850,
+            "roi": 0.6825626204238922,
+            "log_loss": 4.066146916466695,
+            "brier": 0.9712207074721055
           },
           "candidate": {
-            "races": 171,
-            "hit_rate": 0.3157894736842105,
-            "investment": 102600,
-            "payout": 67560,
-            "roi": 0.6584795321637427,
-            "log_loss": 4.06092921392833,
-            "brier": 0.9710055146431658
+            "races": 173,
+            "hit_rate": 0.3179190751445087,
+            "investment": 103800,
+            "payout": 70850,
+            "roi": 0.6825626204238922,
+            "log_loss": 4.0659900657408246,
+            "brier": 0.9711676812633608
           }
         }
       },
@@ -5795,25 +5824,25 @@
         }
       },
       "17": {
-        "races": 103,
+        "races": 104,
         "arms": {
           "baseline": {
-            "races": 103,
-            "hit_rate": 0.4368932038834951,
-            "investment": 61800,
+            "races": 104,
+            "hit_rate": 0.4326923076923077,
+            "investment": 62400,
             "payout": 55550,
-            "roi": 0.8988673139158576,
-            "log_loss": 3.6571650120305392,
-            "brier": 0.9546996858376244
+            "roi": 0.8902243589743589,
+            "log_loss": 3.654723771927877,
+            "brier": 0.9547060773612586
           },
           "candidate": {
-            "races": 103,
-            "hit_rate": 0.4368932038834951,
-            "investment": 61800,
+            "races": 104,
+            "hit_rate": 0.4326923076923077,
+            "investment": 62400,
             "payout": 55550,
-            "roi": 0.8988673139158576,
-            "log_loss": 3.6534533892518373,
-            "brier": 0.9544774196906444
+            "roi": 0.8902243589743589,
+            "log_loss": 3.6509916228821435,
+            "brier": 0.9544841094321952
           }
         }
       },
@@ -5933,25 +5962,25 @@
         }
       },
       "23": {
-        "races": 183,
+        "races": 184,
         "arms": {
           "baseline": {
-            "races": 183,
-            "hit_rate": 0.4207650273224044,
-            "investment": 109800,
+            "races": 184,
+            "hit_rate": 0.41847826086956524,
+            "investment": 110400,
             "payout": 98060,
-            "roi": 0.8930783242258652,
-            "log_loss": 3.780766426342531,
-            "brier": 0.9591825668077434
+            "roi": 0.8882246376811594,
+            "log_loss": 3.7878474780271567,
+            "brier": 0.9593890179969079
           },
           "candidate": {
-            "races": 183,
-            "hit_rate": 0.4207650273224044,
-            "investment": 109800,
+            "races": 184,
+            "hit_rate": 0.41847826086956524,
+            "investment": 110400,
             "payout": 98060,
-            "roi": 0.8930783242258652,
-            "log_loss": 3.7796935316127436,
-            "brier": 0.9590817509828508
+            "roi": 0.8882246376811594,
+            "log_loss": 3.7867272717148968,
+            "brier": 0.9592880042521933
           }
         }
       },
@@ -6027,71 +6056,71 @@
         }
       },
       "normal": {
-        "races": 1995,
+        "races": 1997,
         "arms": {
           "baseline": {
-            "races": 1995,
-            "hit_rate": 0.3308270676691729,
-            "investment": 1197000,
+            "races": 1997,
+            "hit_rate": 0.3304957436154231,
+            "investment": 1198200,
             "payout": 940570,
-            "roi": 0.7857727652464495,
-            "log_loss": 4.060407902360518,
-            "brier": 0.9704249239753223
+            "roi": 0.7849858120514105,
+            "log_loss": 4.060107205949067,
+            "brier": 0.9704247468705747
           },
           "candidate": {
-            "races": 1995,
-            "hit_rate": 0.33283208020050126,
-            "investment": 1197000,
+            "races": 1997,
+            "hit_rate": 0.3324987481221833,
+            "investment": 1198200,
             "payout": 947240,
-            "roi": 0.7913450292397661,
-            "log_loss": 4.060285524404863,
-            "brier": 0.9704069844044921
+            "roi": 0.7905524954097813,
+            "log_loss": 4.059989173885122,
+            "brier": 0.970406802241033
           }
         }
       },
       "upset": {
-        "races": 155,
+        "races": 156,
         "arms": {
           "baseline": {
-            "races": 155,
-            "hit_rate": 0.18064516129032257,
-            "investment": 93000,
+            "races": 156,
+            "hit_rate": 0.1794871794871795,
+            "investment": 93600,
             "payout": 56650,
-            "roi": 0.6091397849462366,
-            "log_loss": 4.272940934601931,
-            "brier": 0.980618924406567
+            "roi": 0.6052350427350427,
+            "log_loss": 4.278137979484698,
+            "brier": 0.980725018388666
           },
           "candidate": {
-            "races": 155,
-            "hit_rate": 0.1870967741935484,
-            "investment": 93000,
+            "races": 156,
+            "hit_rate": 0.1858974358974359,
+            "investment": 93600,
             "payout": 57480,
-            "roi": 0.6180645161290322,
-            "log_loss": 4.2682594673406555,
-            "brier": 0.980401684121098
+            "roi": 0.6141025641025641,
+            "log_loss": 4.273423840693657,
+            "brier": 0.9805082909699491
           }
         }
       },
       "water": {
-        "races": 180,
+        "races": 185,
         "arms": {
           "baseline": {
-            "races": 180,
-            "hit_rate": 0.3,
-            "investment": 108000,
-            "payout": 76060,
-            "roi": 0.7042592592592593,
-            "log_loss": 4.156944194900537,
-            "brier": 0.9719687214365769
+            "races": 185,
+            "hit_rate": 0.3027027027027027,
+            "investment": 111000,
+            "payout": 80460,
+            "roi": 0.7248648648648649,
+            "log_loss": 4.159754339587571,
+            "brier": 0.9722452999638805
           },
           "candidate": {
-            "races": 180,
-            "hit_rate": 0.3055555555555556,
-            "investment": 108000,
-            "payout": 77320,
-            "roi": 0.715925925925926,
-            "log_loss": 4.157479360694885,
-            "brier": 0.9719633214145882
+            "races": 185,
+            "hit_rate": 0.3081081081081081,
+            "investment": 111000,
+            "payout": 81720,
+            "roi": 0.7362162162162162,
+            "log_loss": 4.160259811340138,
+            "brier": 0.9722404546070547
           }
         }
       }
@@ -6100,79 +6129,73 @@
       "status": "descriptive_interval",
       "method": "1000 paired bootstrap samples of whole date blocks; 95% percentile interval",
       "dates": 58,
-      "races": 3518,
+      "races": 3526,
       "direction": "candidate minus baseline; negative log loss/Brier is better, positive hit rate/ROI is better",
       "intervals": {
         "hit_rate": {
-          "lower": 0.0005638567803777916,
-          "upper": 0.003107520198881275
+          "lower": 0.0005625879043600901,
+          "upper": 0.003092145949288805
         },
         "log_loss": {
-          "lower": -0.0009672031614460508,
+          "lower": -0.0009652581951886674,
           "upper": -0.0000206217167288969
         },
         "brier": {
-          "lower": -0.00007401503225845651,
+          "lower": -0.00007390840891408068,
           "upper": -0.000024035287507273573
         },
         "roi": {
-          "lower": 0.0012591711282966545,
-          "upper": 0.007633706467661705
+          "lower": 0.00125320702585352,
+          "upper": 0.007614764267990126
         }
       },
       "limitation": "Exploratory monitoring only; intervals do not adjust for repeated inspection or candidate selection."
     },
     "promotion": "No automatic production promotion. Future chronological holdout evaluation is still required."
   },
-  "saved": 3817,
-  "excluded": 282,
-  "settled": 3518,
+  "saved": 3824,
+  "excluded": 285,
+  "settled": 3526,
   "cancelled": 6,
   "invalid": 0,
-  "pending": 11,
+  "pending": 7,
   "arms": {
     "baseline": {
-      "races": 3518,
-      "hits": 1253,
-      "investment": 2110800,
-      "payout": 1666020,
-      "roi": 0.7892836839113132,
-      "log_loss": 3.96480104908245,
-      "brier": 0.9659847816217684
+      "races": 3526,
+      "hits": 1255,
+      "investment": 2115600,
+      "payout": 1670420,
+      "roi": 0.7895726980525619,
+      "log_loss": 3.9654222046004057,
+      "brier": 0.9660190408779065
     },
     "candidate": {
-      "races": 3518,
-      "hits": 1259,
-      "investment": 2110800,
-      "payout": 1674780,
-      "roi": 0.7934337691870381,
-      "log_loss": 3.9643113297852444,
-      "brier": 0.9659360001431111
+      "races": 3526,
+      "hits": 1261,
+      "investment": 2115600,
+      "payout": 1679180,
+      "roi": 0.7937133673662318,
+      "log_loss": 3.964932416088665,
+      "brier": 0.9659703395609945
     }
   },
   "paired_hit_difference": 6,
   "interpretation": "Prospective paired shadow evaluation. No historical reconstruction or production promotion.",
   "health": {
-    "checked_at": "2026-11-29T01:46:51.478Z",
-    "eligible_preclose_races": 8,
-    "captured_preclose_races": 8,
+    "checked_at": "2026-11-29T03:17:13.032Z",
+    "eligible_preclose_races": 7,
+    "captured_preclose_races": 7,
     "missing_preclose_records": [],
     "stale_preclose_records": [],
-    "overdue_results": [
-      {
-        "key": "20261129_14_4",
-        "minutes_since_close": 51,
-        "level": "watch"
-      }
-    ],
+    "overdue_results": [],
     "original_exhibition_status": "HTTP_404",
     "program_status": "available",
-    "status": "needs_attention",
+    "status": "ok",
     "limitation": "A report is refreshed only when the workflow runs; this alone cannot detect a completely stopped scheduler. No external notifications are sent.",
     "revision_rejections": []
   },
   "collection_daily": {
-    "checked_at": "2026-11-29T01:46:51.480Z",
+    "checked_at": "2026-11-29T03:17:13.034Z",
     "days": {
       "20261003": {
         "saved": 134,
@@ -6973,41 +6996,117 @@
         "unrecorded": []
       },
       "20261129": {
-        "saved": 18,
-        "preclose_saved": 18,
-        "settled": 6,
-        "pending": 11,
-        "overdue": 1,
+        "saved": 25,
+        "preclose_saved": 25,
+        "settled": 14,
+        "pending": 7,
+        "overdue": 0,
         "cancelled": 0,
-        "excluded": 1,
+        "excluded": 4,
         "invalid_time": 0,
-        "closed_program_races": 21,
-        "recorded_closed_races": 10,
-        "unrecorded_closed_races": 11,
+        "closed_program_races": 53,
+        "recorded_closed_races": 19,
+        "unrecorded_closed_races": 34,
         "unrecorded": [
+          {
+            "stadium": 2,
+            "race": 2
+          },
+          {
+            "stadium": 2,
+            "race": 3
+          },
+          {
+            "stadium": 2,
+            "race": 4
+          },
+          {
+            "stadium": 3,
+            "race": 2
+          },
+          {
+            "stadium": 3,
+            "race": 3
+          },
           {
             "stadium": 5,
             "race": 1
+          },
+          {
+            "stadium": 5,
+            "race": 3
+          },
+          {
+            "stadium": 5,
+            "race": 4
           },
           {
             "stadium": 6,
             "race": 1
           },
           {
+            "stadium": 6,
+            "race": 3
+          },
+          {
+            "stadium": 6,
+            "race": 4
+          },
+          {
             "stadium": 8,
             "race": 1
+          },
+          {
+            "stadium": 8,
+            "race": 3
+          },
+          {
+            "stadium": 8,
+            "race": 4
+          },
+          {
+            "stadium": 8,
+            "race": 5
           },
           {
             "stadium": 13,
             "race": 1
           },
           {
+            "stadium": 13,
+            "race": 3
+          },
+          {
+            "stadium": 13,
+            "race": 4
+          },
+          {
             "stadium": 14,
             "race": 1
           },
           {
+            "stadium": 14,
+            "race": 6
+          },
+          {
+            "stadium": 14,
+            "race": 7
+          },
+          {
             "stadium": 17,
             "race": 1
+          },
+          {
+            "stadium": 17,
+            "race": 3
+          },
+          {
+            "stadium": 17,
+            "race": 4
+          },
+          {
+            "stadium": 17,
+            "race": 5
           },
           {
             "stadium": 18,
@@ -7016,6 +7115,14 @@
           {
             "stadium": 18,
             "race": 5
+          },
+          {
+            "stadium": 18,
+            "race": 7
+          },
+          {
+            "stadium": 18,
+            "race": 8
           },
           {
             "stadium": 23,
@@ -7028,6 +7135,14 @@
           {
             "stadium": 23,
             "race": 5
+          },
+          {
+            "stadium": 23,
+            "race": 7
+          },
+          {
+            "stadium": 23,
+            "race": 8
           }
         ]
       }
@@ -7036,10 +7151,10 @@
   },
   "st_diagnostics": {
     "counts": {
-      "eligible": 1164,
-      "negative_st": 1707,
+      "eligible": 1165,
+      "negative_st": 1710,
       "out_of_range": 0,
-      "missing_or_unparseable": 945
+      "missing_or_unparseable": 948
     },
     "days": {
       "20261003": {
@@ -7385,10 +7500,10 @@
         "missing_or_unparseable": 21
       },
       "20261129": {
-        "eligible": 1,
-        "negative_st": 7,
+        "eligible": 2,
+        "negative_st": 10,
         "out_of_range": 0,
-        "missing_or_unparseable": 10
+        "missing_or_unparseable": 13
       }
     },
     "invalid": 0,
@@ -7399,7 +7514,7 @@
     "policy": "recent-player-preclose-v1",
     "counts": {
       "not_captured": 692,
-      "captured": 3125,
+      "captured": 3132,
       "recent_history_unavailable": 0,
       "identity_missing_or_conflicting": 0,
       "invalid_capture": 0
@@ -7432,10 +7547,10 @@
       ]
     },
     "counts": {
-      "records": 3817,
-      "eligible_races": 2868,
+      "records": 3824,
+      "eligible_races": 2876,
       "invalid_or_other_cohort": 0,
-      "not_settled_or_excluded": 299,
+      "not_settled_or_excluded": 298,
       "invalid_outcome": 0,
       "odds_missing_stale_or_postclose": 639,
       "odds_incomplete": 11,
@@ -7444,115 +7559,115 @@
     "scopes": {
       "all_combinations": {
         "summary": {
-          "tickets": 344160,
-          "races": 2868,
+          "tickets": 345120,
+          "races": 2876,
           "dates": 57,
-          "hits": 2868,
-          "predicted_probability": 0.008333333333333276,
+          "hits": 2876,
+          "predicted_probability": 0.008333333333333274,
           "observed_ticket_hit_rate": 0.008333333333333333
         },
         "by_odds": [
           {
             "lower": 0,
             "upper": 10,
-            "tickets": 2926,
-            "races": 1564,
+            "tickets": 2928,
+            "races": 1566,
             "dates": 57,
             "hits": 342,
-            "predicted_probability": 0.06453516615368524,
-            "observed_ticket_hit_rate": 0.11688311688311688
+            "predicted_probability": 0.06451604832168788,
+            "observed_ticket_hit_rate": 0.1168032786885246
           },
           {
             "lower": 10,
             "upper": 20,
-            "tickets": 10486,
-            "races": 2726,
+            "tickets": 10514,
+            "races": 2734,
             "dates": 57,
-            "hits": 640,
-            "predicted_probability": 0.04163344799897637,
-            "observed_ticket_hit_rate": 0.06103375929811177
+            "hits": 641,
+            "predicted_probability": 0.04160215150085668,
+            "observed_ticket_hit_rate": 0.06096633060680997
           },
           {
             "lower": 20,
             "upper": 50,
-            "tickets": 34130,
-            "races": 2868,
+            "tickets": 34236,
+            "races": 2876,
             "dates": 57,
-            "hits": 922,
-            "predicted_probability": 0.02371657444176783,
-            "observed_ticket_hit_rate": 0.027014356870788164
+            "hits": 924,
+            "predicted_probability": 0.023697987619446574,
+            "observed_ticket_hit_rate": 0.02698913424465475
           },
           {
             "lower": 50,
             "upper": 100,
-            "tickets": 48941,
-            "races": 2868,
+            "tickets": 49113,
+            "races": 2876,
             "dates": 57,
-            "hits": 485,
-            "predicted_probability": 0.011985582419330044,
-            "observed_ticket_hit_rate": 0.009909891502012628
+            "hits": 487,
+            "predicted_probability": 0.011982465550579132,
+            "observed_ticket_hit_rate": 0.009915908211675116
           },
           {
             "lower": 100,
             "upper": 500,
-            "tickets": 181400,
-            "races": 2868,
+            "tickets": 181948,
+            "races": 2876,
             "dates": 57,
-            "hits": 451,
-            "predicted_probability": 0.004153530401418417,
-            "observed_ticket_hit_rate": 0.002486218302094818
+            "hits": 454,
+            "predicted_probability": 0.004157711139175617,
+            "observed_ticket_hit_rate": 0.0024952184140523666
           },
           {
             "lower": 500,
             "upper": null,
-            "tickets": 66277,
-            "races": 2770,
+            "tickets": 66381,
+            "races": 2777,
             "dates": 57,
             "hits": 28,
-            "predicted_probability": 0.0014049863213147016,
-            "observed_ticket_hit_rate": 0.000422469333252863
+            "predicted_probability": 0.001406812620454523,
+            "observed_ticket_hit_rate": 0.0004218074449014025
           }
         ],
         "by_probability": [
           {
             "lower": 0,
             "upper": 0.01,
-            "tickets": 269677,
-            "races": 2868,
+            "tickets": 270398,
+            "races": 2876,
             "dates": 57,
-            "hits": 825,
-            "predicted_probability": 0.002962644146616277,
-            "observed_ticket_hit_rate": 0.003059215283468742
+            "hits": 828,
+            "predicted_probability": 0.002965909160864498,
+            "observed_ticket_hit_rate": 0.003062152826574161
           },
           {
             "lower": 0.01,
             "upper": 0.03,
-            "tickets": 49552,
-            "races": 2860,
+            "tickets": 49743,
+            "races": 2868,
             "dates": 57,
-            "hits": 728,
-            "predicted_probability": 0.017345321728914502,
-            "observed_ticket_hit_rate": 0.01469163706813045
+            "hits": 730,
+            "predicted_probability": 0.017341288921230984,
+            "observed_ticket_hit_rate": 0.014675431719035844
           },
           {
             "lower": 0.03,
             "upper": 0.05,
-            "tickets": 16017,
-            "races": 2798,
+            "tickets": 16061,
+            "races": 2805,
             "dates": 57,
-            "hits": 608,
-            "predicted_probability": 0.03848615072410899,
-            "observed_ticket_hit_rate": 0.03795966785290629
+            "hits": 611,
+            "predicted_probability": 0.03848257384672579,
+            "observed_ticket_hit_rate": 0.03804246310939543
           },
           {
             "lower": 0.05,
             "upper": 0.1,
-            "tickets": 8550,
-            "races": 2173,
+            "tickets": 8554,
+            "races": 2175,
             "dates": 57,
             "hits": 648,
-            "predicted_probability": 0.06436185339981164,
-            "observed_ticket_hit_rate": 0.07578947368421053
+            "predicted_probability": 0.06435897029625416,
+            "observed_ticket_hit_rate": 0.07575403320084172
           },
           {
             "lower": 0.1,
@@ -7578,93 +7693,93 @@
       },
       "six_equal": {
         "summary": {
-          "tickets": 17208,
-          "races": 2868,
+          "tickets": 17256,
+          "races": 2876,
           "dates": 57,
-          "hits": 1025,
-          "predicted_probability": 0.05123914017575756,
-          "observed_ticket_hit_rate": 0.059565318456531846,
-          "investment": 1720800,
-          "payout": 1360420,
-          "profit": -360380,
-          "roi": 0.7905741515574152,
-          "estimated_roi": 1.2386131814156491
+          "hits": 1027,
+          "predicted_probability": 0.051186981098027905,
+          "observed_ticket_hit_rate": 0.059515530829856285,
+          "investment": 1725600,
+          "payout": 1364820,
+          "profit": -360780,
+          "roi": 0.7909248956884561,
+          "estimated_roi": 1.238049125562961
         },
         "by_odds": [
           {
             "lower": 0,
             "upper": 10,
-            "tickets": 2455,
-            "races": 1378,
+            "tickets": 2457,
+            "races": 1380,
             "dates": 57,
             "hits": 306,
-            "predicted_probability": 0.07137854308200461,
-            "observed_ticket_hit_rate": 0.12464358452138492,
-            "investment": 245500,
+            "predicted_probability": 0.07135018990091187,
+            "observed_ticket_hit_rate": 0.12454212454212454,
+            "investment": 245700,
             "payout": 192790,
-            "profit": -52710,
-            "roi": 0.7852953156822811,
-            "estimated_roi": 0.5233142454096753
+            "profit": -52910,
+            "roi": 0.7846560846560846,
+            "estimated_roi": 0.5231426330548634
           },
           {
             "lower": 10,
             "upper": 20,
-            "tickets": 5578,
-            "races": 2407,
+            "tickets": 5592,
+            "races": 2413,
             "dates": 57,
-            "hits": 391,
-            "predicted_probability": 0.05595180154413971,
-            "observed_ticket_hit_rate": 0.070096808892076,
-            "investment": 557800,
-            "payout": 430820,
-            "profit": -126980,
-            "roi": 0.7723556830405163,
-            "estimated_roi": 0.8105493329179263
+            "hits": 392,
+            "predicted_probability": 0.055913657921801765,
+            "observed_ticket_hit_rate": 0.07010014306151645,
+            "investment": 559200,
+            "payout": 431930,
+            "profit": -127270,
+            "roi": 0.7724070100143061,
+            "estimated_roi": 0.810091579381672
           },
           {
             "lower": 20,
             "upper": 50,
-            "tickets": 6871,
-            "races": 2653,
+            "tickets": 6889,
+            "races": 2661,
             "dates": 57,
-            "hits": 292,
-            "predicted_probability": 0.04544093321402385,
-            "observed_ticket_hit_rate": 0.04249745306360064,
-            "investment": 687100,
-            "payout": 594390,
-            "profit": -92710,
-            "roi": 0.865070586523068,
-            "estimated_roi": 1.39253543521106
+            "hits": 293,
+            "predicted_probability": 0.04541370807004731,
+            "observed_ticket_hit_rate": 0.0425315720714182,
+            "investment": 688900,
+            "payout": 597680,
+            "profit": -91220,
+            "roi": 0.8675860066773117,
+            "estimated_roi": 1.3915923507271737
           },
           {
             "lower": 50,
             "upper": 100,
-            "tickets": 2018,
-            "races": 1144,
+            "tickets": 2031,
+            "races": 1149,
             "dates": 56,
             "hits": 33,
-            "predicted_probability": 0.03632646394122474,
-            "observed_ticket_hit_rate": 0.01635282457879088,
-            "investment": 201800,
+            "predicted_probability": 0.03622849237301871,
+            "observed_ticket_hit_rate": 0.01624815361890694,
+            "investment": 203100,
             "payout": 123000,
-            "profit": -78800,
-            "roi": 0.6095143706640238,
-            "estimated_roi": 2.3847320613612673
+            "profit": -80100,
+            "roi": 0.6056129985228951,
+            "estimated_roi": 2.378975437414412
           },
           {
             "lower": 100,
             "upper": 500,
-            "tickets": 286,
-            "races": 225,
-            "dates": 54,
+            "tickets": 287,
+            "races": 226,
+            "dates": 55,
             "hits": 3,
-            "predicted_probability": 0.030972711601222794,
-            "observed_ticket_hit_rate": 0.01048951048951049,
-            "investment": 28600,
+            "predicted_probability": 0.030908889331540717,
+            "observed_ticket_hit_rate": 0.010452961672473868,
+            "investment": 28700,
             "payout": 19420,
-            "profit": -9180,
-            "roi": 0.679020979020979,
-            "estimated_roi": 3.942568878116963
+            "profit": -9280,
+            "roi": 0.6766550522648084,
+            "estimated_roi": 3.9372938391927
           },
           {
             "lower": 500,
@@ -7686,62 +7801,62 @@
           {
             "lower": 0,
             "upper": 0.01,
-            "tickets": 0,
-            "races": 0,
-            "dates": 0,
+            "tickets": 2,
+            "races": 1,
+            "dates": 1,
             "hits": 0,
-            "predicted_probability": null,
-            "observed_ticket_hit_rate": null,
-            "investment": 0,
+            "predicted_probability": 0.009412275184321126,
+            "observed_ticket_hit_rate": 0,
+            "investment": 200,
             "payout": 0,
-            "profit": 0,
-            "roi": null,
-            "estimated_roi": null
+            "profit": -200,
+            "roi": 0,
+            "estimated_roi": 0.6780335778679383
           },
           {
             "lower": 0.01,
             "upper": 0.03,
-            "tickets": 2100,
-            "races": 727,
+            "tickets": 2117,
+            "races": 732,
             "dates": 56,
             "hits": 49,
-            "predicted_probability": 0.024822468743276403,
-            "observed_ticket_hit_rate": 0.023333333333333334,
-            "investment": 210000,
+            "predicted_probability": 0.024785476550144722,
+            "observed_ticket_hit_rate": 0.023145961265942372,
+            "investment": 211700,
             "payout": 122050,
-            "profit": -87950,
-            "roi": 0.5811904761904761,
-            "estimated_roi": 1.1830036639248036
+            "profit": -89650,
+            "roi": 0.5765233821445441,
+            "estimated_roi": 1.1818425772339962
           },
           {
             "lower": 0.03,
             "upper": 0.05,
-            "tickets": 7022,
-            "races": 2280,
+            "tickets": 7047,
+            "races": 2286,
             "dates": 57,
-            "hits": 319,
-            "predicted_probability": 0.040391091263068495,
-            "observed_ticket_hit_rate": 0.045428652805468525,
-            "investment": 702200,
-            "payout": 569790,
-            "profit": -132410,
-            "roi": 0.8114354884648248,
-            "estimated_roi": 1.3096839351181575
+            "hits": 321,
+            "predicted_probability": 0.04038461545912974,
+            "observed_ticket_hit_rate": 0.04555129842486164,
+            "investment": 704700,
+            "payout": 574190,
+            "profit": -130510,
+            "roi": 0.8148006243791684,
+            "estimated_roi": 1.3088533537616196
           },
           {
             "lower": 0.05,
             "upper": 0.1,
-            "tickets": 7724,
-            "races": 2152,
+            "tickets": 7728,
+            "races": 2154,
             "dates": 57,
             "hits": 599,
-            "predicted_probability": 0.06517022313057197,
-            "observed_ticket_hit_rate": 0.07755049197307094,
-            "investment": 772400,
+            "predicted_probability": 0.06516661345837299,
+            "observed_ticket_hit_rate": 0.07751035196687371,
+            "investment": 772800,
             "payout": 635110,
-            "profit": -137290,
-            "roi": 0.8222553081305023,
-            "estimated_roi": 1.1963048819684856
+            "profit": -137690,
+            "roi": 0.8218297101449276,
+            "estimated_roi": 1.1961802397466472
           },
           {
             "lower": 0.1,
@@ -7777,17 +7892,17 @@
       },
       "ev_saved": {
         "summary": {
-          "tickets": 11461,
-          "races": 2867,
+          "tickets": 11493,
+          "races": 2875,
           "dates": 57,
-          "hits": 87,
-          "predicted_probability": 0.018961128332409042,
-          "observed_ticket_hit_rate": 0.0075909606491580146,
-          "investment": 1146100,
-          "payout": 926640,
-          "profit": -219460,
-          "roi": 0.8085158363144578,
-          "estimated_roi": 3.391935981600848
+          "hits": 88,
+          "predicted_probability": 0.018951584605415083,
+          "observed_ticket_hit_rate": 0.007656834594970852,
+          "investment": 1149300,
+          "payout": 950180,
+          "profit": -199120,
+          "roi": 0.8267467153919777,
+          "estimated_roi": 3.393360199450368
         },
         "by_odds": [
           {
@@ -7838,94 +7953,94 @@
           {
             "lower": 50,
             "upper": 100,
-            "tickets": 1878,
-            "races": 1192,
+            "tickets": 1881,
+            "races": 1194,
             "dates": 57,
             "hits": 30,
-            "predicted_probability": 0.03753674984167736,
-            "observed_ticket_hit_rate": 0.01597444089456869,
-            "investment": 187800,
+            "predicted_probability": 0.03753935940685843,
+            "observed_ticket_hit_rate": 0.01594896331738437,
+            "investment": 188100,
             "payout": 131130,
-            "profit": -56670,
-            "roi": 0.6982428115015974,
-            "estimated_roi": 2.719930499074905
+            "profit": -56970,
+            "roi": 0.6971291866028708,
+            "estimated_roi": 2.720375533306323
           },
           {
             "lower": 100,
             "upper": 500,
-            "tickets": 6211,
-            "races": 2483,
+            "tickets": 6233,
+            "races": 2490,
             "dates": 57,
-            "hits": 34,
-            "predicted_probability": 0.01575842006521834,
-            "observed_ticket_hit_rate": 0.005474158750603767,
-            "investment": 621100,
-            "payout": 555840,
-            "profit": -65260,
-            "roi": 0.8949283529222347,
-            "estimated_roi": 3.261399255556026
+            "hits": 35,
+            "predicted_probability": 0.015757330576367985,
+            "observed_ticket_hit_rate": 0.0056152735440397885,
+            "investment": 623300,
+            "payout": 579380,
+            "profit": -43920,
+            "roi": 0.9295363388416493,
+            "estimated_roi": 3.262736313574246
           },
           {
             "lower": 500,
             "upper": null,
-            "tickets": 2813,
-            "races": 1314,
+            "tickets": 2820,
+            "races": 1318,
             "dates": 57,
             "hits": 3,
-            "predicted_probability": 0.005251284182389522,
-            "observed_ticket_hit_rate": 0.001066477070742979,
-            "investment": 281300,
+            "predicted_probability": 0.005252311758261009,
+            "observed_ticket_hit_rate": 0.0010638297872340426,
+            "investment": 282000,
             "payout": 192360,
-            "profit": -88940,
-            "roi": 0.6838250977603981,
-            "estimated_roi": 4.343253006132147
+            "profit": -89640,
+            "roi": 0.6821276595744681,
+            "estimated_roi": 4.345177172435874
           }
         ],
         "by_probability": [
           {
             "lower": 0,
             "upper": 0.01,
-            "tickets": 4446,
-            "races": 1958,
+            "tickets": 4454,
+            "races": 1962,
             "dates": 57,
             "hits": 10,
-            "predicted_probability": 0.00594665816523673,
-            "observed_ticket_hit_rate": 0.002249212775528565,
-            "investment": 444600,
+            "predicted_probability": 0.005945805394178028,
+            "observed_ticket_hit_rate": 0.00224517287831163,
+            "investment": 445400,
             "payout": 412360,
-            "profit": -32240,
-            "roi": 0.927485380116959,
-            "estimated_roi": 3.5688584328899373
+            "profit": -33040,
+            "roi": 0.9258194881005838,
+            "estimated_roi": 3.570101405020724
           },
           {
             "lower": 0.01,
             "upper": 0.03,
-            "tickets": 4687,
-            "races": 2223,
+            "tickets": 4708,
+            "races": 2231,
             "dates": 56,
-            "hits": 26,
-            "predicted_probability": 0.018091069088023735,
-            "observed_ticket_hit_rate": 0.005547258374226584,
-            "investment": 468700,
-            "payout": 330240,
-            "profit": -138460,
-            "roi": 0.7045871559633028,
-            "estimated_roi": 3.3896860505901403
+            "hits": 27,
+            "predicted_probability": 0.018081694350723376,
+            "observed_ticket_hit_rate": 0.005734919286321156,
+            "investment": 470800,
+            "payout": 353780,
+            "profit": -117020,
+            "roi": 0.7514443500424809,
+            "estimated_roi": 3.3919466949982118
           },
           {
             "lower": 0.03,
             "upper": 0.05,
-            "tickets": 1646,
-            "races": 1114,
+            "tickets": 1649,
+            "races": 1116,
             "dates": 57,
             "hits": 28,
-            "predicted_probability": 0.03813374185611191,
-            "observed_ticket_hit_rate": 0.01701093560145808,
-            "investment": 164600,
+            "predicted_probability": 0.03813563246621639,
+            "observed_ticket_hit_rate": 0.016979987871437233,
+            "investment": 164900,
             "payout": 128120,
-            "profit": -36480,
-            "roi": 0.7783718104495747,
-            "estimated_roi": 3.07296031144133
+            "profit": -36780,
+            "roi": 0.7769557307459066,
+            "estimated_roi": 3.0728256964942093
           },
           {
             "lower": 0.05,
@@ -7984,53 +8099,53 @@
       "max_odds_age_ms": 600000
     },
     "counts": {
-      "records": 3817,
+      "records": 3824,
       "invalid_or_other_cohort": 0,
-      "not_settled_or_excluded": 299,
+      "not_settled_or_excluded": 298,
       "invalid_outcome": 0,
       "odds_missing_stale_or_postclose": 639,
       "odds_incomplete": 11,
-      "eligible_races": 2868,
+      "eligible_races": 2876,
       "ev_unavailable_or_inconsistent": 0
     },
     "all_observed_winning_combinations": {
-      "observations": 2868,
-      "median": 0.867605633802817,
-      "p10": 0.52,
-      "p90": 1.3491552695092517,
-      "below_saved_odds": 1911,
-      "at_least_10_percent_lower": 1549,
-      "at_least_20_percent_lower": 1177
+      "observations": 2876,
+      "median": 0.8666666666666666,
+      "p10": 0.5194805194805194,
+      "p90": 1.349025974025974,
+      "below_saved_odds": 1918,
+      "at_least_10_percent_lower": 1555,
+      "at_least_20_percent_lower": 1182
     },
     "scopes": {
       "six_equal": {
-        "eligible_races": 2868,
-        "bought_races": 2868,
-        "tickets": 17208,
-        "hits": 1025,
-        "investment": 1720800,
-        "actual_payout": 1360420,
-        "saved_odds_realized_payout": 1889840,
-        "estimated_payout": 2131405.562580058,
-        "actual_roi": 0.7905741515574152,
-        "saved_odds_realized_roi": 1.098233379823338,
-        "estimated_roi": 1.2386131814156542,
-        "payout_ratio_actual_to_saved_odds": 0.7198598823180798,
-        "odds_movement_roi_percentage_points": -30.765922826592284,
-        "probability_and_sampling_residual_percentage_points": -14.037980159231632,
+        "eligible_races": 2876,
+        "bought_races": 2876,
+        "tickets": 17256,
+        "hits": 1027,
+        "investment": 1725600,
+        "actual_payout": 1364820,
+        "saved_odds_realized_payout": 1893910,
+        "estimated_payout": 2136377.571071454,
+        "actual_roi": 0.7909248956884561,
+        "saved_odds_realized_roi": 1.0975370885489106,
+        "estimated_roi": 1.2380491255629658,
+        "payout_ratio_actual_to_saved_odds": 0.7206361442729591,
+        "odds_movement_roi_percentage_points": -30.661219286045434,
+        "probability_and_sampling_residual_percentage_points": -14.05120370140553,
         "winning_ticket_ratios": {
-          "observations": 1025,
+          "observations": 1027,
           "median": 0.7684210526315789,
           "p10": 0.4752688172043011,
-          "p90": 1.0606060606060606,
-          "below_saved_odds": 863,
-          "at_least_10_percent_lower": 719,
-          "at_least_20_percent_lower": 573
+          "p90": 1.0612244897959184,
+          "below_saved_odds": 864,
+          "at_least_10_percent_lower": 720,
+          "at_least_20_percent_lower": 574
         },
         "concentration": {
           "largest_payout": 9130,
-          "largest_payout_share": 0.006711162729157172,
-          "roi_if_largest_payout_zeroed": 0.785268479776848,
+          "largest_payout_share": 0.006689526824050058,
+          "roi_if_largest_payout_zeroed": 0.7856339823829392,
           "interpretation": "Stress only: zero the largest race payout while retaining every original stake. No historical record is changed."
         },
         "by_date": {
@@ -9771,66 +9886,66 @@
             }
           },
           "20261129": {
-            "eligible_races": 6,
-            "bought_races": 6,
-            "tickets": 36,
-            "hits": 4,
-            "investment": 3600,
-            "actual_payout": 5290,
-            "saved_odds_realized_payout": 8350,
-            "estimated_payout": 3992.493193554311,
-            "actual_roi": 1.4694444444444446,
-            "saved_odds_realized_roi": 2.3194444444444446,
-            "estimated_roi": 1.1090258870984198,
-            "payout_ratio_actual_to_saved_odds": 0.6335329341317365,
-            "odds_movement_roi_percentage_points": -85,
-            "probability_and_sampling_residual_percentage_points": 121.04185573460248,
+            "eligible_races": 14,
+            "bought_races": 14,
+            "tickets": 84,
+            "hits": 6,
+            "investment": 8400,
+            "actual_payout": 9690,
+            "saved_odds_realized_payout": 12420,
+            "estimated_payout": 8964.50168495001,
+            "actual_roi": 1.1535714285714285,
+            "saved_odds_realized_roi": 1.4785714285714286,
+            "estimated_roi": 1.067202581541668,
+            "payout_ratio_actual_to_saved_odds": 0.7801932367149759,
+            "odds_movement_roi_percentage_points": -32.5,
+            "probability_and_sampling_residual_percentage_points": 41.136884702976076,
             "winning_ticket_ratios": {
-              "observations": 4,
-              "median": 0.6631944444444445,
+              "observations": 6,
+              "median": 0.7207792207792207,
               "p10": 0.49523809523809526,
-              "p90": 0.9791666666666667,
-              "below_saved_odds": 3,
-              "at_least_10_percent_lower": 2,
-              "at_least_20_percent_lower": 2
+              "p90": 1.0506329113924051,
+              "below_saved_odds": 4,
+              "at_least_10_percent_lower": 3,
+              "at_least_20_percent_lower": 3
             },
             "concentration": {
-              "largest_payout": 2080,
-              "largest_payout_share": 0.3931947069943289,
-              "roi_if_largest_payout_zeroed": 0.8916666666666667,
+              "largest_payout": 3290,
+              "largest_payout_share": 0.3395252837977296,
+              "roi_if_largest_payout_zeroed": 0.7619047619047619,
               "interpretation": "Stress only: zero the largest race payout while retaining every original stake. No historical record is changed."
             }
           }
         }
       },
       "ev_saved": {
-        "eligible_races": 2868,
-        "bought_races": 2867,
-        "tickets": 11461,
-        "hits": 87,
-        "investment": 1146100,
-        "actual_payout": 926640,
-        "saved_odds_realized_payout": 1187750,
-        "estimated_payout": 3887497.8285127305,
-        "actual_roi": 0.8085158363144578,
-        "saved_odds_realized_roi": 1.0363406334525782,
-        "estimated_roi": 3.391935981600847,
-        "payout_ratio_actual_to_saved_odds": 0.7801641759629552,
-        "odds_movement_roi_percentage_points": -22.78247971381206,
-        "probability_and_sampling_residual_percentage_points": -235.55953481482686,
+        "eligible_races": 2876,
+        "bought_races": 2875,
+        "tickets": 11493,
+        "hits": 88,
+        "investment": 1149300,
+        "actual_payout": 950180,
+        "saved_odds_realized_payout": 1215150,
+        "estimated_payout": 3899988.8772283066,
+        "actual_roi": 0.8267467153919777,
+        "saved_odds_realized_roi": 1.0572957452362308,
+        "estimated_roi": 3.393360199450367,
+        "payout_ratio_actual_to_saved_odds": 0.7819446158910422,
+        "odds_movement_roi_percentage_points": -23.0549029844253,
+        "probability_and_sampling_residual_percentage_points": -233.6064454214136,
         "winning_ticket_ratios": {
-          "observations": 87,
+          "observations": 88,
           "median": 0.665158371040724,
           "p10": 0.41739234164380296,
           "p90": 0.9957142857142858,
-          "below_saved_odds": 78,
-          "at_least_10_percent_lower": 69,
+          "below_saved_odds": 79,
+          "at_least_10_percent_lower": 70,
           "at_least_20_percent_lower": 60
         },
         "concentration": {
           "largest_payout": 95770,
-          "largest_payout_share": 0.10335189501856168,
-          "roi_if_largest_payout_zeroed": 0.7249541924788413,
+          "largest_payout_share": 0.10079142899240144,
+          "roi_if_largest_payout_zeroed": 0.743417732532846,
           "interpretation": "Stress only: zero the largest race payout while retaining every original stake. No historical record is changed."
         },
         "by_date": {
@@ -11571,33 +11686,33 @@
             }
           },
           "20261129": {
-            "eligible_races": 6,
-            "bought_races": 6,
-            "tickets": 24,
-            "hits": 1,
-            "investment": 2400,
-            "actual_payout": 1910,
-            "saved_odds_realized_payout": 2880,
-            "estimated_payout": 8245.482419921796,
-            "actual_roi": 0.7958333333333333,
-            "saved_odds_realized_roi": 1.2,
-            "estimated_roi": 3.435617674967415,
-            "payout_ratio_actual_to_saved_odds": 0.6631944444444444,
-            "odds_movement_roi_percentage_points": -40.416666666666664,
-            "probability_and_sampling_residual_percentage_points": -223.5617674967415,
+            "eligible_races": 14,
+            "bought_races": 14,
+            "tickets": 56,
+            "hits": 2,
+            "investment": 5600,
+            "actual_payout": 25450,
+            "saved_odds_realized_payout": 30280,
+            "estimated_payout": 20736.53113549726,
+            "actual_roi": 4.544642857142857,
+            "saved_odds_realized_roi": 5.4071428571428575,
+            "estimated_roi": 3.702951988481653,
+            "payout_ratio_actual_to_saved_odds": 0.8404887714663144,
+            "odds_movement_roi_percentage_points": -86.25,
+            "probability_and_sampling_residual_percentage_points": 170.41908686612038,
             "winning_ticket_ratios": {
-              "observations": 1,
+              "observations": 2,
               "median": 0.6631944444444445,
               "p10": 0.6631944444444445,
               "p90": 0.6631944444444445,
-              "below_saved_odds": 1,
-              "at_least_10_percent_lower": 1,
+              "below_saved_odds": 2,
+              "at_least_10_percent_lower": 2,
               "at_least_20_percent_lower": 1
             },
             "concentration": {
-              "largest_payout": 1910,
-              "largest_payout_share": 1,
-              "roi_if_largest_payout_zeroed": 0,
+              "largest_payout": 23540,
+              "largest_payout_share": 0.924950884086444,
+              "roi_if_largest_payout_zeroed": 0.3410714285714286,
               "interpretation": "Stress only: zero the largest race payout while retaining every original stake. No historical record is changed."
             }
           }
@@ -11697,7 +11812,7 @@
       "20261128",
       "20261129"
     ],
-    "test_races": 1763,
+    "test_races": 1771,
     "ready_for_review": true,
     "robust_ev": {
       "policy": {
@@ -11752,23 +11867,23 @@
         "20261128",
         "20261129"
       ],
-      "test_races": 1763,
+      "test_races": 1771,
       "ready_for_review": true,
       "production_changed": false,
       "interpretation": "Fixed calibrated EV comparison, same eligible races and 400 yen maximum per race. Additional 10% probability and 10% odds reductions are hypothetical stress scenarios, not statistical confidence bounds. Use actual settled payouts. Never retrofit missing captures or auto-promote.",
       "arms": {
         "reference": {
-          "eligible_races": 1763,
-          "bought_races": 899,
-          "skipped_races": 864,
-          "hits": 15,
-          "hit_rate": 0.01668520578420467,
-          "investment": 202100,
-          "payout": 122750,
-          "profit": -79350,
-          "roi": 0.607372587827808,
+          "eligible_races": 1771,
+          "bought_races": 906,
+          "skipped_races": 865,
+          "hits": 16,
+          "hit_rate": 0.017660044150110375,
+          "investment": 203800,
+          "payout": 146290,
+          "profit": -57510,
+          "roi": 0.7178115799803729,
           "risk": {
-            "profit": -79350,
+            "profit": -57510,
             "max_consecutive_misses": 244,
             "max_drawdown": 137700,
             "worst_day_profit": -7900,
@@ -11810,24 +11925,24 @@
               "20261126": -6300,
               "20261127": 27010,
               "20261128": -1400,
-              "20261129": -500
+              "20261129": 21340
             },
             "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
             "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
           }
         },
         "conservative": {
-          "eligible_races": 1763,
-          "bought_races": 380,
-          "skipped_races": 1383,
+          "eligible_races": 1771,
+          "bought_races": 383,
+          "skipped_races": 1388,
           "hits": 5,
-          "hit_rate": 0.013157894736842105,
-          "investment": 67800,
+          "hit_rate": 0.013054830287206266,
+          "investment": 68200,
           "payout": 53430,
-          "profit": -14370,
-          "roi": 0.7880530973451327,
+          "profit": -14770,
+          "roi": 0.7834310850439883,
           "risk": {
-            "profit": -14370,
+            "profit": -14770,
             "max_consecutive_misses": 190,
             "max_drawdown": 46320,
             "worst_day_profit": -3600,
@@ -11869,7 +11984,7 @@
               "20261126": -2800,
               "20261127": 31530,
               "20261128": -200,
-              "20261129": -200
+              "20261129": -600
             },
             "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
             "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
@@ -11879,19 +11994,19 @@
     },
     "arms": {
       "raw": {
-        "eligible_races": 1763,
-        "bought_races": 1763,
+        "eligible_races": 1771,
+        "bought_races": 1771,
         "skipped_races": 0,
-        "hits": 54,
-        "hit_rate": 0.030629608621667612,
-        "investment": 705100,
-        "payout": 660620,
-        "profit": -44480,
-        "roi": 0.9369167493972487,
-        "log_loss": 3.9270686878162704,
-        "brier": 0.965231690288902,
+        "hits": 55,
+        "hit_rate": 0.031055900621118012,
+        "investment": 708300,
+        "payout": 684160,
+        "profit": -24140,
+        "roi": 0.9659183961598193,
+        "log_loss": 3.9284758325065243,
+        "brier": 0.9653033011685218,
         "risk": {
-          "profit": -44480,
+          "profit": -24140,
           "max_consecutive_misses": 131,
           "max_drawdown": 239890,
           "worst_day_profit": -28000,
@@ -11933,26 +12048,26 @@
             "20261126": -22400,
             "20261127": 16250,
             "20261128": 8930,
-            "20261129": -490
+            "20261129": 19850
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "calibrated": {
-        "eligible_races": 1763,
-        "bought_races": 899,
-        "skipped_races": 864,
-        "hits": 15,
-        "hit_rate": 0.01668520578420467,
-        "investment": 202100,
-        "payout": 122750,
-        "profit": -79350,
-        "roi": 0.607372587827808,
-        "log_loss": 3.7510806822033453,
-        "brier": 0.9579814881258866,
+        "eligible_races": 1771,
+        "bought_races": 906,
+        "skipped_races": 865,
+        "hits": 16,
+        "hit_rate": 0.017660044150110375,
+        "investment": 203800,
+        "payout": 146290,
+        "profit": -57510,
+        "roi": 0.7178115799803729,
+        "log_loss": 3.753849326339694,
+        "brier": 0.9581050668836805,
         "risk": {
-          "profit": -79350,
+          "profit": -57510,
           "max_consecutive_misses": 244,
           "max_drawdown": 137700,
           "worst_day_profit": -7900,
@@ -11994,7 +12109,7 @@
             "20261126": -6300,
             "20261127": 27010,
             "20261128": -1400,
-            "20261129": -500
+            "20261129": 21340
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
@@ -12070,23 +12185,23 @@
       "20261128",
       "20261129"
     ],
-    "test_races": 2297,
+    "test_races": 2305,
     "ready_for_review": true,
     "production_changed": false,
     "interpretation": "Fixed odds caps on the unchanged shadow EV rule, captured preclose on the same races. Settled with actual official payouts. Caps are not retuned from results; no retrofitting of earlier races and no automatic production adoption.",
     "arms": {
       "reference": {
-        "eligible_races": 2297,
-        "bought_races": 2297,
+        "eligible_races": 2305,
+        "bought_races": 2305,
         "skipped_races": 0,
-        "hits": 64,
-        "hit_rate": 0.027862429255550717,
-        "investment": 918300,
-        "payout": 734340,
-        "profit": -183960,
-        "roi": 0.7996733093760209,
+        "hits": 65,
+        "hit_rate": 0.028199566160520606,
+        "investment": 921500,
+        "payout": 757880,
+        "profit": -163620,
+        "roi": 0.8224416711882799,
         "risk": {
-          "profit": -183960,
+          "profit": -163620,
           "max_consecutive_misses": 131,
           "max_drawdown": 355430,
           "worst_day_profit": -28000,
@@ -12139,24 +12254,24 @@
             "20261126": -22400,
             "20261127": 16250,
             "20261128": 8930,
-            "20261129": -490
+            "20261129": 19850
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "cap_100": {
-        "eligible_races": 2297,
-        "bought_races": 2225,
-        "skipped_races": 72,
-        "hits": 160,
-        "hit_rate": 0.07191011235955057,
-        "investment": 775200,
-        "payout": 600190,
-        "profit": -175010,
-        "roi": 0.7742389060887513,
+        "eligible_races": 2305,
+        "bought_races": 2232,
+        "skipped_races": 73,
+        "hits": 161,
+        "hit_rate": 0.0721326164874552,
+        "investment": 777700,
+        "payout": 604720,
+        "profit": -172980,
+        "roi": 0.7775749003471776,
         "risk": {
-          "profit": -175010,
+          "profit": -172980,
           "max_consecutive_misses": 76,
           "max_drawdown": 198000,
           "worst_day_profit": -16450,
@@ -12209,24 +12324,24 @@
             "20261126": 8200,
             "20261127": -9910,
             "20261128": 10130,
-            "20261129": 10460
+            "20261129": 12490
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "cap_50": {
-        "eligible_races": 2297,
-        "bought_races": 1675,
-        "skipped_races": 622,
+        "eligible_races": 2305,
+        "bought_races": 1680,
+        "skipped_races": 625,
         "hits": 142,
-        "hit_rate": 0.08477611940298507,
-        "investment": 352400,
+        "hit_rate": 0.08452380952380953,
+        "investment": 353000,
         "payout": 340680,
-        "profit": -11720,
-        "roi": 0.9667423382519864,
+        "profit": -12320,
+        "roi": 0.965099150141643,
         "risk": {
-          "profit": -11720,
+          "profit": -12320,
           "max_consecutive_misses": 70,
           "max_drawdown": 32270,
           "worst_day_profit": -6980,
@@ -12279,16 +12394,16 @@
             "20261126": 3850,
             "20261127": 490,
             "20261128": -2400,
-            "20261129": 3390
+            "20261129": 2790
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "cap_30": {
-        "eligible_races": 2297,
+        "eligible_races": 2305,
         "bought_races": 631,
-        "skipped_races": 1666,
+        "skipped_races": 1674,
         "hits": 52,
         "hit_rate": 0.08240887480190175,
         "investment": 81100,
@@ -12450,25 +12565,25 @@
       "20261128",
       "20261129"
     ],
-    "test_races": 2188,
+    "test_races": 2196,
     "ready_for_review": true,
     "production_changed": false,
     "interpretation": "Fixed odds-band probability ratios and/or expected-final odds factors applied before the unchanged shadow EV rule, captured preclose on the same races and settled with actual official payouts. Ratios and factors are not retuned; no retrofitting and no automatic production adoption.",
     "arms": {
       "reference": {
-        "eligible_races": 2188,
-        "bought_races": 2188,
+        "eligible_races": 2196,
+        "bought_races": 2196,
         "skipped_races": 0,
-        "hits": 61,
-        "hit_rate": 0.027879341864716637,
-        "investment": 874900,
-        "payout": 718010,
-        "profit": -156890,
-        "roi": 0.8206766487598582,
+        "hits": 62,
+        "hit_rate": 0.028233151183970857,
+        "investment": 878100,
+        "payout": 741550,
+        "profit": -136550,
+        "roi": 0.8444937934176062,
         "largest_payout": 95770,
         "winning_final_to_saved_median": 0.7101449275362319,
         "risk": {
-          "profit": -156890,
+          "profit": -136550,
           "max_consecutive_misses": 131,
           "max_drawdown": 328360,
           "worst_day_profit": -28000,
@@ -12519,26 +12634,26 @@
             "20261126": -22400,
             "20261127": 16250,
             "20261128": 8930,
-            "20261129": -490
+            "20261129": 19850
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "band_cal": {
-        "eligible_races": 2188,
-        "bought_races": 2176,
+        "eligible_races": 2196,
+        "bought_races": 2184,
         "skipped_races": 12,
-        "hits": 133,
-        "hit_rate": 0.06112132352941176,
-        "investment": 840500,
-        "payout": 624830,
-        "profit": -215670,
-        "roi": 0.7434027364663891,
+        "hits": 134,
+        "hit_rate": 0.06135531135531135,
+        "investment": 843700,
+        "payout": 648370,
+        "profit": -195330,
+        "roi": 0.7684840583145668,
         "largest_payout": 38840,
         "winning_final_to_saved_median": 0.669431279620853,
         "risk": {
-          "profit": -215670,
+          "profit": -195330,
           "max_consecutive_misses": 61,
           "max_drawdown": 252650,
           "worst_day_profit": -20940,
@@ -12589,26 +12704,26 @@
             "20261126": -4580,
             "20261127": 20820,
             "20261128": 9130,
-            "20261129": 1790
+            "20261129": 22130
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "band_cal_final085": {
-        "eligible_races": 2188,
-        "bought_races": 2060,
+        "eligible_races": 2196,
+        "bought_races": 2068,
         "skipped_races": 128,
-        "hits": 114,
-        "hit_rate": 0.05533980582524272,
-        "investment": 724500,
-        "payout": 585650,
-        "profit": -138850,
-        "roi": 0.8083505866114562,
+        "hits": 115,
+        "hit_rate": 0.05560928433268859,
+        "investment": 727700,
+        "payout": 609190,
+        "profit": -118510,
+        "roi": 0.8371444276487564,
         "largest_payout": 38840,
-        "winning_final_to_saved_median": 0.6609880749574105,
+        "winning_final_to_saved_median": 0.6618625277161863,
         "risk": {
-          "profit": -138850,
+          "profit": -118510,
           "max_consecutive_misses": 105,
           "max_drawdown": 185470,
           "worst_day_profit": -17400,
@@ -12659,26 +12774,26 @@
             "20261126": -3510,
             "20261127": 24120,
             "20261128": 10130,
-            "20261129": 480
+            "20261129": 20820
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "final_085_cap50": {
-        "eligible_races": 2188,
-        "bought_races": 1097,
-        "skipped_races": 1091,
+        "eligible_races": 2196,
+        "bought_races": 1099,
+        "skipped_races": 1097,
         "hits": 74,
-        "hit_rate": 0.0674567000911577,
-        "investment": 179100,
+        "hit_rate": 0.06733393994540492,
+        "investment": 179300,
         "payout": 178530,
-        "profit": -570,
-        "roi": 0.9968174204355109,
+        "profit": -770,
+        "roi": 0.9957055214723927,
         "largest_payout": 5250,
         "winning_final_to_saved_median": 0.5981873111782477,
         "risk": {
-          "profit": -570,
+          "profit": -770,
           "max_consecutive_misses": 59,
           "max_drawdown": 20370,
           "worst_day_profit": -4100,
@@ -12729,7 +12844,7 @@
             "20261126": -200,
             "20261127": 820,
             "20261128": -1000,
-            "20261129": 3490
+            "20261129": 3290
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
@@ -12805,24 +12920,24 @@
       "20261128",
       "20261129"
     ],
-    "test_races": 2034,
+    "test_races": 2042,
     "ready_for_review": true,
     "production_changed": false,
     "arms": {
       "reference": {
-        "eligible_races": 2034,
-        "bought_races": 2034,
+        "eligible_races": 2042,
+        "bought_races": 2042,
         "skipped_races": 0,
-        "tickets": 8135,
-        "hits": 59,
-        "expected_hits": 151.39759198098108,
-        "hit_rate_per_bought_race": 0.029006882989183875,
-        "investment": 813500,
-        "payout": 703990,
-        "profit": -109510,
-        "roi": 0.8653841425937308,
-        "roi_without_top1": 0.7476582667486171,
-        "roi_without_top2": 0.6719360786724032,
+        "tickets": 8167,
+        "hits": 60,
+        "expected_hits": 151.89466203327652,
+        "hit_rate_per_bought_race": 0.029382957884427033,
+        "investment": 816700,
+        "payout": 727530,
+        "profit": -89170,
+        "roi": 0.8908167013591282,
+        "roi_without_top1": 0.7735520999142892,
+        "roi_without_top2": 0.6981266070772622,
         "largest_payout": 95770,
         "profit_minus_reference": 0,
         "profit_minus_reference_by_date": {
@@ -12872,7 +12987,7 @@
           "20261129": 0
         },
         "risk": {
-          "profit": -109510,
+          "profit": -89170,
           "max_consecutive_misses": 131,
           "max_drawdown": 284160,
           "worst_day_profit": -28000,
@@ -12920,28 +13035,28 @@
             "20261126": -22400,
             "20261127": 16250,
             "20261128": 8930,
-            "20261129": -490
+            "20261129": 19850
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "cap50": {
-        "eligible_races": 2034,
-        "bought_races": 1491,
-        "skipped_races": 543,
-        "tickets": 3148,
+        "eligible_races": 2042,
+        "bought_races": 1496,
+        "skipped_races": 546,
+        "tickets": 3154,
         "hits": 123,
-        "expected_hits": 163.28874599313417,
-        "hit_rate_per_bought_race": 0.08249496981891348,
-        "investment": 314800,
+        "expected_hits": 163.5297600184971,
+        "hit_rate_per_bought_race": 0.08221925133689839,
+        "investment": 315400,
         "payout": 295480,
-        "profit": -19320,
-        "roi": 0.9386277001270648,
-        "roi_without_top1": 0.9146442185514613,
-        "roi_without_top2": 0.8940597204574333,
+        "profit": -19920,
+        "roi": 0.9368421052631579,
+        "roi_without_top1": 0.9129042485732404,
+        "roi_without_top2": 0.8923589093214965,
         "largest_payout": 7550,
-        "profit_minus_reference": 90190,
+        "profit_minus_reference": 69250,
         "profit_minus_reference_by_date": {
           "20261017": 15100,
           "20261018": -5220,
@@ -12986,10 +13101,10 @@
           "20261126": 26250,
           "20261127": -15760,
           "20261128": -11330,
-          "20261129": 3880
+          "20261129": -17060
         },
         "risk": {
-          "profit": -19320,
+          "profit": -19920,
           "max_consecutive_misses": 45,
           "max_drawdown": 30650,
           "worst_day_profit": -6980,
@@ -13037,28 +13152,28 @@
             "20261126": 3850,
             "20261127": 490,
             "20261128": -2400,
-            "20261129": 3390
+            "20261129": 2790
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "top10": {
-        "eligible_races": 2034,
-        "bought_races": 1881,
+        "eligible_races": 2042,
+        "bought_races": 1889,
         "skipped_races": 153,
-        "tickets": 5774,
-        "hits": 140,
-        "expected_hits": 240.83042238166328,
-        "hit_rate_per_bought_race": 0.07442849548112707,
-        "investment": 577400,
-        "payout": 497830,
-        "profit": -79570,
-        "roi": 0.8621925874610322,
-        "roi_without_top1": 0.8437997921718047,
-        "roi_without_top2": 0.8274506408036023,
+        "tickets": 5802,
+        "hits": 141,
+        "expected_hits": 241.6601804691438,
+        "hit_rate_per_bought_race": 0.07464266807834834,
+        "investment": 580200,
+        "payout": 502360,
+        "profit": -77840,
+        "roi": 0.8658393657359531,
+        "roi_without_top1": 0.8475353326439159,
+        "roi_without_top2": 0.8312650810065495,
         "largest_payout": 10620,
-        "profit_minus_reference": 29940,
+        "profit_minus_reference": 11330,
         "profit_minus_reference_by_date": {
           "20261017": 13900,
           "20261018": -10370,
@@ -13103,10 +13218,10 @@
           "20261126": 11910,
           "20261127": -22560,
           "20261128": 2500,
-          "20261129": 9270
+          "20261129": -9340
         },
         "risk": {
-          "profit": -79570,
+          "profit": -77840,
           "max_consecutive_misses": 66,
           "max_drawdown": 102690,
           "worst_day_profit": -11880,
@@ -13154,28 +13269,28 @@
             "20261126": -10490,
             "20261127": -6310,
             "20261128": 11430,
-            "20261129": 8780
+            "20261129": 10510
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "top10_cap50": {
-        "eligible_races": 2034,
-        "bought_races": 1475,
-        "skipped_races": 559,
-        "tickets": 3038,
+        "eligible_races": 2042,
+        "bought_races": 1480,
+        "skipped_races": 562,
+        "tickets": 3044,
         "hits": 122,
-        "expected_hits": 159.52000280026698,
-        "hit_rate_per_bought_race": 0.08271186440677966,
-        "investment": 303800,
+        "expected_hits": 159.7610168256299,
+        "hit_rate_per_bought_race": 0.08243243243243244,
+        "investment": 304400,
         "payout": 293580,
-        "profit": -10220,
-        "roi": 0.9663594470046083,
-        "roi_without_top1": 0.9415075707702436,
-        "roi_without_top2": 0.9201777485187623,
+        "profit": -10820,
+        "roi": 0.9644546649145861,
+        "roi_without_top1": 0.9396517739816032,
+        "roi_without_top2": 0.9183639947437582,
         "largest_payout": 7550,
-        "profit_minus_reference": 99290,
+        "profit_minus_reference": 78350,
         "profit_minus_reference_by_date": {
           "20261017": 15800,
           "20261018": -1920,
@@ -13220,10 +13335,10 @@
           "20261126": 26250,
           "20261127": -15060,
           "20261128": -11030,
-          "20261129": 3880
+          "20261129": -17060
         },
         "risk": {
-          "profit": -10220,
+          "profit": -10820,
           "max_consecutive_misses": 43,
           "max_drawdown": 26550,
           "worst_day_profit": -6280,
@@ -13271,28 +13386,28 @@
             "20261126": 3850,
             "20261127": 1190,
             "20261128": -2100,
-            "20261129": 3390
+            "20261129": 2790
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "min_prob_2pct": {
-        "eligible_races": 2034,
-        "bought_races": 1953,
-        "skipped_races": 81,
-        "tickets": 6858,
-        "hits": 119,
-        "expected_hits": 247.36488500231835,
-        "hit_rate_per_bought_race": 0.06093189964157706,
-        "investment": 685800,
-        "payout": 499380,
-        "profit": -186420,
-        "roi": 0.7281714785651794,
-        "roi_without_top1": 0.6994459025955089,
-        "roi_without_top2": 0.683960338291047,
+        "eligible_races": 2042,
+        "bought_races": 1960,
+        "skipped_races": 82,
+        "tickets": 6884,
+        "hits": 120,
+        "expected_hits": 248.10298033206578,
+        "hit_rate_per_bought_race": 0.061224489795918366,
+        "investment": 688400,
+        "payout": 503910,
+        "profit": -184490,
+        "roi": 0.732001743172574,
+        "roi_without_top1": 0.703384660081348,
+        "roi_without_top2": 0.6879575828006973,
         "largest_payout": 19700,
-        "profit_minus_reference": -76910,
+        "profit_minus_reference": -95320,
         "profit_minus_reference_by_date": {
           "20261017": 10300,
           "20261018": -13410,
@@ -13337,10 +13452,10 @@
           "20261126": 4900,
           "20261127": -25660,
           "20261128": 1200,
-          "20261129": 9070
+          "20261129": -9340
         },
         "risk": {
-          "profit": -186420,
+          "profit": -184490,
           "max_consecutive_misses": 69,
           "max_drawdown": 206540,
           "worst_day_profit": -17500,
@@ -13388,7 +13503,7 @@
             "20261126": -17500,
             "20261127": -9410,
             "20261128": 10130,
-            "20261129": 8580
+            "20261129": 10510
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
@@ -13470,27 +13585,27 @@
       "20261128",
       "20261129"
     ],
-    "test_races": 1096,
+    "test_races": 1104,
     "excluded": {
-      "not_settled_or_refund": 93,
+      "not_settled_or_refund": 92,
       "invalid_capture": 0
     },
     "ready_for_review": true,
     "production_changed": false,
     "arms": {
       "makeBets": {
-        "races": 1096,
-        "hits": 398,
-        "hit_rate": 0.36313868613138683,
-        "investment": 657600,
-        "payout": 531730,
-        "profit": -125870,
-        "roi": 0.8085918491484185,
-        "roi_without_top1": 0.7947232360097324,
-        "roi_without_top2": 0.7851125304136253,
+        "races": 1104,
+        "hits": 400,
+        "hit_rate": 0.36231884057971014,
+        "investment": 662400,
+        "payout": 536130,
+        "profit": -126270,
+        "roi": 0.809375,
+        "roi_without_top1": 0.795606884057971,
+        "roi_without_top2": 0.7860658212560386,
         "largest_payout": 9120,
         "risk": {
-          "profit": -125870,
+          "profit": -126270,
           "max_consecutive_misses": 12,
           "max_drawdown": 139020,
           "worst_day_profit": -15110,
@@ -13519,25 +13634,25 @@
             "20261126": 21040,
             "20261127": -2380,
             "20261128": -8660,
-            "20261129": 1690
+            "20261129": 1290
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "base_top6": {
-        "races": 1096,
-        "hits": 403,
-        "hit_rate": 0.3677007299270073,
-        "investment": 657600,
-        "payout": 553400,
-        "profit": -104200,
-        "roi": 0.8415450121654501,
-        "roi_without_top1": 0.8253953771289537,
-        "roi_without_top2": 0.8128193430656935,
+        "races": 1104,
+        "hits": 405,
+        "hit_rate": 0.36684782608695654,
+        "investment": 662400,
+        "payout": 557800,
+        "profit": -104600,
+        "roi": 0.8420893719806763,
+        "roi_without_top1": 0.8260567632850242,
+        "roi_without_top2": 0.8135718599033817,
         "largest_payout": 10620,
         "risk": {
-          "profit": -104200,
+          "profit": -104600,
           "max_consecutive_misses": 16,
           "max_drawdown": 121780,
           "worst_day_profit": -19230,
@@ -13566,27 +13681,27 @@
             "20261126": 1420,
             "20261127": -8350,
             "20261128": 3660,
-            "20261129": 9960
+            "20261129": 9560
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "market_top6": {
-        "races": 1096,
-        "hits": 443,
-        "hit_rate": 0.4041970802919708,
-        "investment": 657600,
-        "payout": 501320,
-        "profit": -156280,
-        "roi": 0.7623479318734793,
-        "roi_without_top1": 0.7560523114355231,
-        "roi_without_top2": 0.7501368613138686,
+        "races": 1104,
+        "hits": 444,
+        "hit_rate": 0.40217391304347827,
+        "investment": 662400,
+        "payout": 502430,
+        "profit": -159970,
+        "roi": 0.7584993961352657,
+        "roi_without_top1": 0.7522493961352656,
+        "roi_without_top2": 0.7463768115942029,
         "largest_payout": 4140,
         "risk": {
-          "profit": -156280,
+          "profit": -159970,
           "max_consecutive_misses": 10,
-          "max_drawdown": 159040,
+          "max_drawdown": 162730,
           "worst_day_profit": -15150,
           "daily_profit": {
             "20261105": -2840,
@@ -13613,27 +13728,27 @@
             "20261126": -13200,
             "20261127": -4960,
             "20261128": -3230,
-            "20261129": -2300
+            "20261129": -5990
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "blend75_top6": {
-        "races": 1096,
-        "hits": 464,
-        "hit_rate": 0.4233576642335766,
-        "investment": 657600,
-        "payout": 533300,
-        "profit": -124300,
-        "roi": 0.8109793187347932,
-        "roi_without_top1": 0.8050638686131387,
-        "roi_without_top2": 0.8003649635036496,
+        "races": 1104,
+        "hits": 466,
+        "hit_rate": 0.4221014492753623,
+        "investment": 662400,
+        "payout": 537700,
+        "profit": -124700,
+        "roi": 0.8117451690821256,
+        "roi_without_top1": 0.8058725845410628,
+        "roi_without_top2": 0.8009057971014493,
         "largest_payout": 3890,
         "risk": {
-          "profit": -124300,
+          "profit": -124700,
           "max_consecutive_misses": 10,
-          "max_drawdown": 128550,
+          "max_drawdown": 130240,
           "worst_day_profit": -13070,
           "daily_profit": {
             "20261105": 480,
@@ -13660,7 +13775,7 @@
             "20261126": -7660,
             "20261127": -2100,
             "20261128": -3230,
-            "20261129": -390
+            "20261129": -790
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
@@ -13708,7 +13823,7 @@
         "date_bootstrap_share_difference_le_0": 0.4409
       },
       "blend75_top6_minus_market_top6": {
-        "profit_difference": 31980,
+        "profit_difference": 35270,
         "daily_difference": {
           "20261105": 3320,
           "20261106": 1400,
@@ -13734,17 +13849,17 @@
           "20261126": 5540,
           "20261127": 2860,
           "20261128": 0,
-          "20261129": 1910
+          "20261129": 5200
         },
         "days_better_same_worse": [
           15,
           1,
           9
         ],
-        "only_first_hit": 49,
+        "only_first_hit": 50,
         "only_second_hit": 28,
-        "mcnemar_z_exploratory": 2.393172105652397,
-        "date_bootstrap_share_difference_le_0": 0.004
+        "mcnemar_z_exploratory": 2.49100947511811,
+        "date_bootstrap_share_difference_le_0": 0.0025
       },
       "base_top6_minus_makeBets": {
         "profit_difference": 21670,
@@ -13786,7 +13901,7 @@
         "date_bootstrap_share_difference_le_0": 0.2598
       },
       "base_top6_minus_market_top6": {
-        "profit_difference": 52080,
+        "profit_difference": 55370,
         "daily_difference": {
           "20261105": -2050,
           "20261106": 6380,
@@ -13812,17 +13927,17 @@
           "20261126": 14620,
           "20261127": -3390,
           "20261128": 6890,
-          "20261129": 12260
+          "20261129": 15550
         },
         "days_better_same_worse": [
           14,
           0,
           11
         ],
-        "only_first_hit": 103,
+        "only_first_hit": 104,
         "only_second_hit": 143,
-        "mcnemar_z_exploratory": -2.550306852253353,
-        "date_bootstrap_share_difference_le_0": 0.048
+        "mcnemar_z_exploratory": -2.481510575605533,
+        "date_bootstrap_share_difference_le_0": 0.0435
       },
       "blend75_top6_minus_base_top6": {
         "profit_difference": -20100,
@@ -13913,28 +14028,28 @@
       "20261128",
       "20261129"
     ],
-    "test_races": 736,
+    "test_races": 744,
     "excluded": {
       "not_eligible": 52,
-      "not_settled_or_refund": 71
+      "not_settled_or_refund": 70
     },
     "ready_for_review": false,
     "production_changed": false,
     "arms": {
       "all": {
-        "bought_races": 736,
+        "bought_races": 744,
         "skipped_races": 0,
-        "hits": 262,
-        "hit_rate": 0.35597826086956524,
-        "investment": 441600,
-        "payout": 363950,
-        "profit": -77650,
-        "roi": 0.8241621376811594,
-        "roi_without_top1": 0.8035099637681159,
-        "roi_without_top2": 0.7891983695652174,
+        "hits": 264,
+        "hit_rate": 0.3548387096774194,
+        "investment": 446400,
+        "payout": 368350,
+        "profit": -78050,
+        "roi": 0.8251568100358423,
+        "roi_without_top1": 0.8047267025089606,
+        "roi_without_top2": 0.7905689964157706,
         "largest_payout": 9120,
         "risk": {
-          "profit": -77650,
+          "profit": -78050,
           "max_consecutive_misses": 12,
           "max_drawdown": 90910,
           "worst_day_profit": -14870,
@@ -13955,26 +14070,26 @@
             "20261126": 21040,
             "20261127": -2380,
             "20261128": -8660,
-            "20261129": 1690
+            "20261129": 1290
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
         }
       },
       "conc40": {
-        "bought_races": 394,
-        "skipped_races": 342,
+        "bought_races": 395,
+        "skipped_races": 349,
         "hits": 167,
-        "hit_rate": 0.42385786802030456,
-        "investment": 236400,
+        "hit_rate": 0.42278481012658226,
+        "investment": 237000,
         "payout": 200520,
-        "profit": -35880,
-        "roi": 0.8482233502538071,
-        "roi_without_top1": 0.8214890016920474,
-        "roi_without_top2": 0.7992808798646363,
+        "profit": -36480,
+        "roi": 0.8460759493670886,
+        "roi_without_top1": 0.8194092827004219,
+        "roi_without_top2": 0.7972573839662447,
         "largest_payout": 6320,
         "risk": {
-          "profit": -35880,
+          "profit": -36480,
           "max_consecutive_misses": 8,
           "max_drawdown": 45010,
           "worst_day_profit": -8550,
@@ -13995,7 +14110,7 @@
             "20261126": 5110,
             "20261127": 470,
             "20261128": -4460,
-            "20261129": 2290
+            "20261129": 1690
           },
           "ordering": "close time, stadium, race; simultaneous races use deterministic venue order",
           "scope": "Observed settled shadow purchases only; excludes cancellation and excluded races. No guarantee of future loss limits."
@@ -14003,7 +14118,7 @@
       },
       "lane1": {
         "bought_races": 162,
-        "skipped_races": 574,
+        "skipped_races": 582,
         "hits": 74,
         "hit_rate": 0.4567901234567901,
         "investment": 97200,
@@ -14044,21 +14159,21 @@
     },
     "versus_all": {
       "conc40": {
-        "roi_difference": 0.024061212572647706,
-        "hit_rate_difference": 0.06787960715073932,
+        "roi_difference": 0.02091913933124634,
+        "hit_rate_difference": 0.06794610044916288,
         "days_roi_higher": 11,
         "days_hit_rate_higher": 15,
         "days_with_purchases": 17,
-        "date_bootstrap_share_roi_difference_le_0": 0.3703,
+        "date_bootstrap_share_roi_difference_le_0": 0.3918,
         "date_bootstrap_share_hit_rate_difference_le_0": 0
       },
       "lane1": {
-        "roi_difference": -0.021178598586509167,
-        "hit_rate_difference": 0.10081186258722485,
+        "roi_difference": -0.022173270941192036,
+        "hit_rate_difference": 0.10195141377937073,
         "days_roi_higher": 9,
         "days_hit_rate_higher": 15,
         "days_with_purchases": 17,
-        "date_bootstrap_share_roi_difference_le_0": 0.5875,
+        "date_bootstrap_share_roi_difference_le_0": 0.5933,
         "date_bootstrap_share_hit_rate_difference_le_0": 0
       }
     },
@@ -14481,20 +14596,20 @@
       },
       "20261129": {
         "all": {
+          "races": 14,
+          "hits": 6,
+          "investment": 8400,
+          "payout": 9690,
+          "roi": 1.1535714285714285,
+          "hit_rate": 0.42857142857142855
+        },
+        "conc40": {
           "races": 6,
           "hits": 4,
           "investment": 3600,
           "payout": 5290,
           "roi": 1.4694444444444446,
           "hit_rate": 0.6666666666666666
-        },
-        "conc40": {
-          "races": 5,
-          "hits": 4,
-          "investment": 3000,
-          "payout": 5290,
-          "roi": 1.7633333333333334,
-          "hit_rate": 0.8
         },
         "lane1": {
           "races": 2,
@@ -14511,42 +14626,42 @@
   "selection_diagnostics": {
     "kind": "shadow_baseline_confidence_conditions",
     "summary": {
-      "races": 3518,
+      "races": 3526,
       "dates": 58,
-      "hits": 1253,
-      "investment": 2110800,
-      "payout": 1666020,
-      "profit": -444780,
-      "hit_rate": 0.35616827743035817,
-      "roi": 0.7892836839113132,
-      "max_payout_share": 0.005480126289000132,
+      "hits": 1255,
+      "investment": 2115600,
+      "payout": 1670420,
+      "profit": -445180,
+      "hit_rate": 0.35592739648326716,
+      "roi": 0.7895726980525619,
+      "max_payout_share": 0.005465691263275105,
       "interpretation": "descriptive_only"
     },
     "axes": {
       "decision": [
         {
           "key": "confidence_no",
-          "races": 1698,
+          "races": 1704,
           "dates": 58,
-          "hits": 451,
-          "investment": 1018800,
-          "payout": 764320,
-          "profit": -254480,
-          "hit_rate": 0.2656065959952886,
-          "roi": 0.7502159403219474,
-          "max_payout_share": 0.011945258530458447,
+          "hits": 453,
+          "investment": 1022400,
+          "payout": 768720,
+          "profit": -253680,
+          "hit_rate": 0.2658450704225352,
+          "roi": 0.7518779342723004,
+          "max_payout_share": 0.01187688625247164,
           "interpretation": "descriptive_only"
         },
         {
           "key": "confidence_yes",
-          "races": 1819,
+          "races": 1821,
           "dates": 58,
           "hits": 802,
-          "investment": 1091400,
+          "investment": 1092600,
           "payout": 901700,
-          "profit": -189700,
-          "hit_rate": 0.44090159428257286,
-          "roi": 0.8261865493861096,
+          "profit": -190900,
+          "hit_rate": 0.4404173531026908,
+          "roi": 0.8252791506498262,
           "max_payout_share": 0.010114228679161584,
           "interpretation": "descriptive_only"
         },
@@ -14580,14 +14695,14 @@
         },
         {
           "key": "2",
-          "races": 165,
-          "dates": 33,
+          "races": 166,
+          "dates": 34,
           "hits": 40,
-          "investment": 99000,
+          "investment": 99600,
           "payout": 67140,
-          "profit": -31860,
-          "hit_rate": 0.24242424242424243,
-          "roi": 0.6781818181818182,
+          "profit": -32460,
+          "hit_rate": 0.24096385542168675,
+          "roi": 0.6740963855421687,
           "max_payout_share": 0.06598153112898421,
           "interpretation": "descriptive_only"
         },
@@ -14632,14 +14747,14 @@
         },
         {
           "key": "6",
-          "races": 117,
-          "dates": 21,
+          "races": 118,
+          "dates": 22,
           "hits": 44,
-          "investment": 70200,
+          "investment": 70800,
           "payout": 64290,
-          "profit": -5910,
-          "hit_rate": 0.37606837606837606,
-          "roi": 0.9158119658119658,
+          "profit": -6510,
+          "hit_rate": 0.3728813559322034,
+          "roi": 0.9080508474576271,
           "max_payout_share": 0.07357287291958314,
           "interpretation": "descriptive_only"
         },
@@ -14658,14 +14773,14 @@
         },
         {
           "key": "8",
-          "races": 178,
-          "dates": 34,
+          "races": 179,
+          "dates": 35,
           "hits": 67,
-          "investment": 106800,
+          "investment": 107400,
           "payout": 88700,
-          "profit": -18100,
-          "hit_rate": 0.37640449438202245,
-          "roi": 0.8305243445692884,
+          "profit": -18700,
+          "hit_rate": 0.3743016759776536,
+          "roi": 0.8258845437616388,
           "max_payout_share": 0.1028184892897407,
           "interpretation": "descriptive_only"
         },
@@ -14723,28 +14838,28 @@
         },
         {
           "key": "13",
-          "races": 142,
-          "dates": 34,
-          "hits": 56,
-          "investment": 85200,
-          "payout": 71740,
-          "profit": -13460,
-          "hit_rate": 0.39436619718309857,
-          "roi": 0.842018779342723,
-          "max_payout_share": 0.05199330917201004,
+          "races": 143,
+          "dates": 35,
+          "hits": 57,
+          "investment": 85800,
+          "payout": 72850,
+          "profit": -12950,
+          "hit_rate": 0.3986013986013986,
+          "roi": 0.8490675990675991,
+          "max_payout_share": 0.05120109814687714,
           "interpretation": "descriptive_only"
         },
         {
           "key": "14",
-          "races": 171,
+          "races": 173,
           "dates": 35,
-          "hits": 54,
-          "investment": 102600,
-          "payout": 67560,
-          "profit": -35040,
-          "hit_rate": 0.3157894736842105,
-          "roi": 0.6584795321637427,
-          "max_payout_share": 0.05521018354055654,
+          "hits": 55,
+          "investment": 103800,
+          "payout": 70850,
+          "profit": -32950,
+          "hit_rate": 0.3179190751445087,
+          "roi": 0.6825626204238922,
+          "max_payout_share": 0.05264643613267467,
           "interpretation": "descriptive_only"
         },
         {
@@ -14775,14 +14890,14 @@
         },
         {
           "key": "17",
-          "races": 103,
-          "dates": 26,
+          "races": 104,
+          "dates": 27,
           "hits": 45,
-          "investment": 61800,
+          "investment": 62400,
           "payout": 55550,
-          "profit": -6250,
-          "hit_rate": 0.4368932038834951,
-          "roi": 0.8988673139158576,
+          "profit": -6850,
+          "hit_rate": 0.4326923076923077,
+          "roi": 0.8902243589743589,
           "max_payout_share": 0.05670567056705671,
           "interpretation": "descriptive_only"
         },
@@ -14853,14 +14968,14 @@
         },
         {
           "key": "23",
-          "races": 183,
+          "races": 184,
           "dates": 33,
           "hits": 77,
-          "investment": 109800,
+          "investment": 110400,
           "payout": 98060,
-          "profit": -11740,
-          "hit_rate": 0.4207650273224044,
-          "roi": 0.8930783242258652,
+          "profit": -12340,
+          "hit_rate": 0.41847826086956524,
+          "roi": 0.8882246376811594,
           "max_payout_share": 0.0511931470528248,
           "interpretation": "descriptive_only"
         },
@@ -14881,41 +14996,41 @@
       "top": [
         {
           "key": "top_high",
-          "races": 1293,
+          "races": 1295,
           "dates": 58,
           "hits": 557,
-          "investment": 775800,
+          "investment": 777000,
           "payout": 650140,
-          "profit": -125660,
-          "hit_rate": 0.43078112915699923,
-          "roi": 0.8380252642433617,
+          "profit": -126860,
+          "hit_rate": 0.4301158301158301,
+          "roi": 0.8367310167310167,
           "max_payout_share": 0.014027747869689605,
           "interpretation": "descriptive_only"
         },
         {
           "key": "top_low",
-          "races": 926,
+          "races": 930,
           "dates": 58,
-          "hits": 190,
-          "investment": 555600,
-          "payout": 375500,
-          "profit": -180100,
-          "hit_rate": 0.20518358531317496,
-          "roi": 0.675845932325414,
-          "max_payout_share": 0.024314247669773636,
+          "hits": 191,
+          "investment": 558000,
+          "payout": 378790,
+          "profit": -179210,
+          "hit_rate": 0.2053763440860215,
+          "roi": 0.6788351254480287,
+          "max_payout_share": 0.024103065022835872,
           "interpretation": "descriptive_only"
         },
         {
           "key": "top_mid",
-          "races": 759,
+          "races": 761,
           "dates": 58,
-          "hits": 258,
-          "investment": 455400,
-          "payout": 384950,
-          "profit": -70450,
-          "hit_rate": 0.33992094861660077,
-          "roi": 0.8453008344312692,
-          "max_payout_share": 0.02247045070788414,
+          "hits": 259,
+          "investment": 456600,
+          "payout": 386060,
+          "profit": -70540,
+          "hit_rate": 0.3403416557161629,
+          "roi": 0.8455102934734998,
+          "max_payout_share": 0.02240584365124592,
           "interpretation": "descriptive_only"
         },
         {
@@ -14948,40 +15063,40 @@
       "gap": [
         {
           "key": "gap_high",
-          "races": 2603,
+          "races": 2607,
           "dates": 58,
-          "hits": 1074,
-          "investment": 1561800,
-          "payout": 1305350,
-          "profit": -256450,
-          "hit_rate": 0.41260084517864004,
-          "roi": 0.8357984377000897,
-          "max_payout_share": 0.006986631937794461,
+          "hits": 1075,
+          "investment": 1564200,
+          "payout": 1306460,
+          "profit": -257740,
+          "hit_rate": 0.4123513617184503,
+          "roi": 0.8352256744661808,
+          "max_payout_share": 0.006980695926396522,
           "interpretation": "descriptive_only"
         },
         {
           "key": "gap_low",
-          "races": 514,
+          "races": 517,
           "dates": 58,
-          "hits": 89,
-          "investment": 308400,
-          "payout": 193390,
-          "profit": -115010,
-          "hit_rate": 0.17315175097276264,
-          "roi": 0.6270752269779507,
-          "max_payout_share": 0.03790268369615802,
+          "hits": 90,
+          "investment": 310200,
+          "payout": 196680,
+          "profit": -113520,
+          "hit_rate": 0.17408123791102514,
+          "roi": 0.6340425531914894,
+          "max_payout_share": 0.03726865975188123,
           "interpretation": "descriptive_only"
         },
         {
           "key": "gap_mid",
-          "races": 399,
-          "dates": 57,
+          "races": 400,
+          "dates": 58,
           "hits": 90,
-          "investment": 239400,
+          "investment": 240000,
           "payout": 167280,
-          "profit": -72120,
-          "hit_rate": 0.22556390977443608,
-          "roi": 0.6987468671679198,
+          "profit": -72720,
+          "hit_rate": 0.225,
+          "roi": 0.697,
           "max_payout_share": 0.0545791487326638,
           "interpretation": "descriptive_only"
         },
@@ -15002,15 +15117,15 @@
       "coverage": [
         {
           "key": "unknown",
-          "races": 3518,
+          "races": 3526,
           "dates": 58,
-          "hits": 1253,
-          "investment": 2110800,
-          "payout": 1666020,
-          "profit": -444780,
-          "hit_rate": 0.35616827743035817,
-          "roi": 0.7892836839113132,
-          "max_payout_share": 0.005480126289000132,
+          "hits": 1255,
+          "investment": 2115600,
+          "payout": 1670420,
+          "profit": -445180,
+          "hit_rate": 0.35592739648326716,
+          "roi": 0.7895726980525619,
+          "max_payout_share": 0.005465691263275105,
           "interpretation": "descriptive_only"
         }
       ],
@@ -15030,40 +15145,40 @@
         },
         {
           "key": "wind_high",
-          "races": 178,
+          "races": 183,
           "dates": 36,
-          "hits": 55,
-          "investment": 106800,
-          "payout": 71530,
-          "profit": -35270,
-          "hit_rate": 0.3089887640449438,
-          "roi": 0.6697565543071161,
-          "max_payout_share": 0.10247448622955403,
+          "hits": 57,
+          "investment": 109800,
+          "payout": 75930,
+          "profit": -33870,
+          "hit_rate": 0.3114754098360656,
+          "roi": 0.6915300546448088,
+          "max_payout_share": 0.0965362834189385,
           "interpretation": "descriptive_only"
         },
         {
           "key": "wind_low",
-          "races": 1959,
-          "dates": 57,
+          "races": 1960,
+          "dates": 58,
           "hits": 714,
-          "investment": 1175400,
+          "investment": 1176000,
           "payout": 932130,
-          "profit": -243270,
-          "hit_rate": 0.36447166921898927,
-          "roi": 0.7930321592649311,
+          "profit": -243870,
+          "hit_rate": 0.36428571428571427,
+          "roi": 0.7926275510204082,
           "max_payout_share": 0.00978404299829423,
           "interpretation": "descriptive_only"
         },
         {
           "key": "wind_mid",
-          "races": 1319,
+          "races": 1321,
           "dates": 58,
           "hits": 467,
-          "investment": 791400,
+          "investment": 792600,
           "payout": 637650,
-          "profit": -153750,
-          "hit_rate": 0.35405610310841545,
-          "roi": 0.805724033358605,
+          "profit": -154950,
+          "hit_rate": 0.3535200605601817,
+          "roi": 0.8045041635124905,
           "max_payout_share": 0.014318199639300557,
           "interpretation": "descriptive_only"
         }
@@ -15071,40 +15186,40 @@
       "st": [
         {
           "key": "incomplete",
-          "races": 850,
+          "races": 854,
           "dates": 58,
-          "hits": 293,
-          "investment": 510000,
-          "payout": 380310,
-          "profit": -129690,
-          "hit_rate": 0.3447058823529412,
-          "roi": 0.7457058823529412,
-          "max_payout_share": 0.017512029660014198,
+          "hits": 295,
+          "investment": 512400,
+          "payout": 384710,
+          "profit": -127690,
+          "hit_rate": 0.34543325526932084,
+          "roi": 0.750800156128025,
+          "max_payout_share": 0.017311741311637336,
           "interpretation": "descriptive_only"
         },
         {
           "key": "negative",
-          "races": 1576,
+          "races": 1579,
           "dates": 58,
           "hits": 587,
-          "investment": 945600,
+          "investment": 947400,
           "payout": 799330,
-          "profit": -146270,
-          "hit_rate": 0.37246192893401014,
-          "roi": 0.8453151438240271,
+          "profit": -148070,
+          "hit_rate": 0.37175427485750473,
+          "roi": 0.8437090985856027,
           "max_payout_share": 0.011422065980258467,
           "interpretation": "descriptive_only"
         },
         {
           "key": "six_values",
-          "races": 1092,
-          "dates": 57,
+          "races": 1093,
+          "dates": 58,
           "hits": 373,
-          "investment": 655200,
+          "investment": 655800,
           "payout": 486380,
-          "profit": -168820,
-          "hit_rate": 0.3415750915750916,
-          "roi": 0.7423382173382174,
+          "profit": -169420,
+          "hit_rate": 0.3412625800548948,
+          "roi": 0.7416590423909729,
           "max_payout_share": 0.017784448373699576,
           "interpretation": "descriptive_only"
         }
@@ -15112,30 +15227,30 @@
       "timing": [
         {
           "key": "preclose",
-          "races": 3518,
+          "races": 3526,
           "dates": 58,
-          "hits": 1253,
-          "investment": 2110800,
-          "payout": 1666020,
-          "profit": -444780,
-          "hit_rate": 0.35616827743035817,
-          "roi": 0.7892836839113132,
-          "max_payout_share": 0.005480126289000132,
+          "hits": 1255,
+          "investment": 2115600,
+          "payout": 1670420,
+          "profit": -445180,
+          "hit_rate": 0.35592739648326716,
+          "roi": 0.7895726980525619,
+          "max_payout_share": 0.005465691263275105,
           "interpretation": "descriptive_only"
         }
       ]
     },
     "excluded": {
       "invalid_capture": 0,
-      "pending": 11,
-      "excluded": 288,
+      "pending": 7,
+      "excluded": 291,
       "invalid_money": 0
     },
     "limitation": "Fixed descriptive bins overlap across axes. Unknown saved inputs are not reconstructed. No filter fitting, rule changes, or production promotion; future chronological validation is required."
   },
   "collection_gaps": {
     "reasons": {
-      "not_observed_unknown": 11,
+      "not_observed_unknown": 34,
       "invalid_model_rows": 0,
       "snapshot_rejected": 0,
       "revision_rejected": 0,
@@ -15143,7 +15258,42 @@
     },
     "races": [
       {
+        "key": "20261129_2_2",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_2_3",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_2_4",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_3_2",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_3_3",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
         "key": "20261129_5_1",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_5_3",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_5_4",
         "reason": "not_observed_unknown",
         "last_observed_at": null
       },
@@ -15153,7 +15303,32 @@
         "last_observed_at": null
       },
       {
+        "key": "20261129_6_3",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_6_4",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
         "key": "20261129_8_1",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_8_3",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_8_4",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_8_5",
         "reason": "not_observed_unknown",
         "last_observed_at": null
       },
@@ -15163,12 +15338,47 @@
         "last_observed_at": null
       },
       {
+        "key": "20261129_13_3",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_13_4",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
         "key": "20261129_14_1",
         "reason": "not_observed_unknown",
         "last_observed_at": null
       },
       {
+        "key": "20261129_14_6",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_14_7",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
         "key": "20261129_17_1",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_17_3",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_17_4",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_17_5",
         "reason": "not_observed_unknown",
         "last_observed_at": null
       },
@@ -15179,6 +15389,16 @@
       },
       {
         "key": "20261129_18_5",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_18_7",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_18_8",
         "reason": "not_observed_unknown",
         "last_observed_at": null
       },
@@ -15196,16 +15416,26 @@
         "key": "20261129_23_5",
         "reason": "not_observed_unknown",
         "last_observed_at": null
+      },
+      {
+        "key": "20261129_23_7",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261129_23_8",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
       }
     ],
     "limitation": "Only observed attempts establish a failure reason. No observation cannot distinguish collection start time, missed scheduling, or unavailable input. Historical predictions are never reconstructed."
   },
   "input_observations": {
     "date": "20261129",
-    "observed_races": 18,
+    "observed_races": 25,
     "official_preview_status": {
-      "no_record": 10,
-      "preclose_record": 8
+      "no_record": 13,
+      "preclose_record": 12
     }
   }
 }
