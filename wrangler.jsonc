@@ -1,0 +1,9 @@
+// Cloudflare Workers Builds config for the dev static site (Worker "kyotei-ai-v8-dev").
+// Without this file, non-production branch builds run `wrangler versions upload`, which fails with
+// "Missing entry-point to Worker script or to assets directory" (reproduced with wrangler 4.171.0).
+// Assets-only: serves the repository root as before; .assetsignore keeps git metadata and build config out.
+{
+  "name": "kyotei-ai-v8-dev",
+  "compatibility_date": "2025-11-01",
+  "assets": { "directory": "." }
+}
