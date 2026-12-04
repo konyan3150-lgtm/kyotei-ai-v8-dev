@@ -1,5 +1,5 @@
 # Shared AI development handoff
-Updated 2026-12-04 JST (Claude: Cloudflare investigation PR #61 open, PR #60 reviewed)
+Updated 2026-12-04 JST (Claude: Cloudflare closed, integration to be removed; PR #60 reviewed)
 
 Use this file as a shared coordination log, not an automatic agent trigger. Read latest main and open PRs before starting. Record owner, scope, base SHA, status and resulting PR; avoid concurrent edits to the same files. Use separate branches and review before merging. Never change live or frozen prospective policies without explicit approval.
 
@@ -20,13 +20,12 @@ Use this file as a shared coordination log, not an automatic agent trigger. Read
   - Tests after fixes: all experiments/test_*.mjs pass. Cloudflare Workers build fails on the PR but also on doc-only main commits 7aa8bad and c1a22d7 → unrelated, not investigated.
   - Next: possible follow-up (not started, unclaimed): same diagnostic on the frozen forward tests' saved distributions, reported only at their preregistered gates. Cloudflare Workers build failures on main could be checked separately.
 
-### Cloudflare Workers build failures (Claude, 2026-12-04) — in progress, blocked on dashboard log
-- Owner: Claude / status: **investigating, PR #61 open, NOT merged** / base 08ed948f / branch claude/cloudflare-branch-builds, head a2b5ee01
+### Cloudflare Workers build failures (Claude, 2026-12-04) — closed: integration not used
+- Owner: Claude / status: **closed** — PR #61 closed without merge (base 08ed948f, head a2b5ee01). Decision (user, 2026-12-04): the Cloudflare Worker is not used and the user cannot sign in to the Cloudflare dashboard; remove the "Cloudflare Workers and Pages" GitHub App from kyotei-ai-v8-dev (GitHub Settings → Applications → Installed GitHub Apps) instead of adding wrangler config. Dev pages deploy via GitHub Pages (Deploy V8 Dev Pages); live has no Cloudflare check. Removal is done by the user on GitHub; not verified from Claude's side.
 - Finding: every PR-head (non-production branch) build failed since at least #46 (#46–#59); every main merge build succeeded. A probe branch without "/" also failed (branch name not the cause).
 - Reproduced in GitHub Actions (wrangler 4.171.0, no config): `wrangler versions upload` → "Missing entry-point to Worker script or to assets directory"; `wrangler deploy` → "Could not detect a directory containing static files". With explicit config both dry-runs pass.
 - PR #61 adds wrangler.jsonc (assets-only, ".", name kyotei-ai-v8-dev), .assetsignore (.git, .github, build config), tests/cloudflare-assets.mjs (limits 20,000 files / 25 MiB; now 4,534 files, largest 13.8 MiB). Test passes locally.
 - **The real Cloudflare build of PR #61 still failed.** Build logs and the dashboard's build/deploy commands are only in the Cloudflare dashboard (not reachable from Claude's environment), so the exact cause is unconfirmed. Not merged because the config could change how main deploys.
-- Needed from user: the build log of build 37ab8852-5198-426b-ab9b-ebdf114283cf and Settings → Build (build command, deploy command, non-production branch deploy command).
 - Leftover: branch `cfprobe` (temporary probe workflow, triggers only on push to cfprobe) could not be deleted from Claude's environment; please delete it on GitHub.
 - Impact: main deploys of the dev Worker succeed; only PR previews fail. No frozen policy, forward test or live change.
 
