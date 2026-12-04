@@ -22,6 +22,7 @@ import path from 'node:path';
 import {auditRecord} from './shadow_diagnostics.mjs';
 import {evTickets} from './ev_drift.mjs';
 import {riskMetrics} from './variant_risk.mjs';
+import {walkforwardBrierDiagnostic} from './brier_diagnostic.mjs';
 
 export const WF_POLICY=Object.freeze({version:'walkforward-calibration-v1',minPriorRaces:300,recentRaces:300,eps:1e-15,
   methods:['raw','temperature','temperature_recent','platt','isotonic'],maxDates:20,eceEdges:[0,.005,.01,.02,.05,.1,.2,.3,1.0000001]});
@@ -144,6 +145,7 @@ export function walkForward(records,{policy=WF_POLICY}={}){
       ece_all_combinations:ece(A.pairs).ece,ece_bins:ece(A.pairs).bins,
       // The all-combination ECE is near 0 even for a uniform 1/120 forecast; these two show calibration where it matters.
       top_ticket:calibrationSummary(A.top_pairs),bought_tickets:calibrationSummary(A.bought_pairs),pick6_set:calibrationSummary(A.set_pairs),
+      brier_diagnostic:walkforwardBrierDiagnostic(A,WF_POLICY.eceEdges),
       ev:{races_with_full_odds:A.ev.length,bought_races:bought.length,tickets:bought.reduce((s,e)=>s+e.tickets,0),hits:bought.filter(e=>e.hit).length,investment:inv,payout:pay,roi:inv?pay/inv:null,profit:pay-inv,max_drawdown:risk.max_drawdown,max_consecutive_misses:risk.max_consecutive_misses,worst_day_profit:risk.worst_day_profit}};
   }
   const tested=daily.filter(d=>d.status==='tested');
