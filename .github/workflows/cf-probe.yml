@@ -1,0 +1,29 @@
+name: Cloudflare build probe (temporary)
+on:
+  push:
+    branches: [cfprobe]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: wrangler version
+        run: npx -y wrangler@4 --version
+      - name: deploy dry-run (production-branch default command)
+        run: npx -y wrangler@4 deploy --dry-run 2>&1 | tail -40 || true
+        env: {CI: "1"}
+      - name: versions upload dry-run (non-production default command)
+        run: npx -y wrangler@4 versions upload --dry-run 2>&1 | tail -40 || true
+        env: {CI: "1"}
+      - name: candidate fix dry-run (explicit config)
+        run: |
+          cat > /tmp/wrangler.jsonc <<'J'
+          {"name":"kyotei-ai-v8-dev","compatibility_date":"2025-11-01","assets":{"directory":"."}}
+          J
+          cp /tmp/wrangler.jsonc wrangler.jsonc
+          printf '.git\n.github\nnode_modules\nwrangler.jsonc\n.assetsignore\n' > .assetsignore
+          npx -y wrangler@4 versions upload --dry-run 2>&1 | tail -30 || true
+          npx -y wrangler@4 deploy --dry-run 2>&1 | tail -30 || true
+        env: {CI: "1"}
