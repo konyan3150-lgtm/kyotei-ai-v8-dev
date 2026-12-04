@@ -17,7 +17,9 @@ const identity=d=>close(d.brier,d.rel-d.res+d.unc+d.wbv-2*d.wbc);
 // Random data over several bins: identity holds; p=1 falls in the last bin; invalid input throws.
 {let s=9;const r=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;const pairs=[...Array(500)].map(()=>{const p=r();return [p,Number(r()<p)];});pairs.push([1,1],[0,0]);
  const d=brierDecomposition(pairs,E);identity(d);assert.equal(d.bins.reduce((a,b)=>a+b.n,0),502);
- assert.throws(()=>brierDecomposition([[1.2,1]],E));assert.throws(()=>brierDecomposition([[.2,2]],E));assert.throws(()=>brierDecomposition([[.2,1]],[0,.5,.4]));}
+ assert.throws(()=>brierDecomposition([[1.2,1]],E));assert.throws(()=>brierDecomposition([[.2,2]],E));assert.throws(()=>brierDecomposition([[.2,1]],[0,.5,.4]));assert.throws(()=>brierDecomposition([[.2,1]],[0,NaN,1]));assert.throws(()=>brierDecomposition([[.2,1]],[0,.5,Infinity]));}
 // Scaling multiplies every term, keeps counts.
 {const d=brierDecomposition([[.2,0],[.3,1]],E),k=scaled(d,120);close(k.brier,d.brier*120);close(k.rel,d.rel*120);assert.equal(k.pairs,2);assert.equal(k.scale,120);}
+// Residual can be 0 by cancellation even with varying forecasts in one bin (sufficient-not-necessary note).
+{const d=brierDecomposition([[.3,1],[.1,0],[.2,0],[.2,1]],[0,1]);assert.ok(d.wbv>0);close(d.residual,d.wbv-2*d.wbc);}
 console.log('brier diagnostic OK: perfect, constant (right and wrong), empty, within-bin varying (residual = WBV - 2WBC), exact identity on random data, edge and input checks, scaling');

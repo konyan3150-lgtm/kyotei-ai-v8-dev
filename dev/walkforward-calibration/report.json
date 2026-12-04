@@ -440,6 +440,61 @@
       }
      ]
     },
+    "bought_tickets_common_raw": {
+     "pairs": 3322,
+     "events": 22,
+     "brier": 0.006778753103066317,
+     "base_rate": 0.006622516556291391,
+     "rel": 0.0002534451332233578,
+     "res": 0.0000630414409511323,
+     "unc": 0.006578658830753037,
+     "wbv": 0.00003012812774774751,
+     "wbc": 0.000010218773853336142,
+     "residual": 0.000009690580041054817,
+     "identity_error": -2.041010589703962e-17,
+     "bins": [
+      {
+       "lower": 0,
+       "upper": 0.01,
+       "n": 1254,
+       "mean_forecast": 0.0061089927839954655,
+       "observed_rate": 0.001594896331738437,
+       "events": 2
+      },
+      {
+       "lower": 0.01,
+       "upper": 0.02,
+       "n": 805,
+       "mean_forecast": 0.01449092646670213,
+       "observed_rate": 0.0037267080745341614,
+       "events": 3
+      },
+      {
+       "lower": 0.02,
+       "upper": 0.05,
+       "n": 1058,
+       "mean_forecast": 0.03128688706545677,
+       "observed_rate": 0.00945179584120983,
+       "events": 10
+      },
+      {
+       "lower": 0.05,
+       "upper": 0.1,
+       "n": 199,
+       "mean_forecast": 0.062126220056598944,
+       "observed_rate": 0.035175879396984924,
+       "events": 7
+      },
+      {
+       "lower": 0.1,
+       "upper": 0.2,
+       "n": 6,
+       "mean_forecast": 0.11117256886632654,
+       "observed_rate": 0,
+       "events": 0
+      }
+     ]
+    },
     "pick6_set": {
      "pairs": 1310,
      "events": 439,
@@ -503,7 +558,7 @@
       }
      ]
     },
-    "note": "Exact Brier from individual pairs; REL/RES/UNC are grouped by the fixed edges; residual = WBV - 2*WBC (within-bin forecast variation). all_combinations is scaled by 120 so brier equals the mean race Brier. Descriptive only; not a method selection."
+    "note": "Exact Brier from individual pairs; REL/RES/UNC are grouped by the fixed edges; residual = WBV - 2*WBC (within-bin forecast variation; 0 when forecasts are constant within bins, but can also be 0 by cancellation). all_combinations is scaled by 120 so brier equals the mean race Brier. bought_tickets are the tickets each method itself selects by EV, so they are DIFFERENT cohorts across methods (counts differ) and are not a calibration-only comparison; bought_tickets_common_raw scores the same fixed tickets (those selected by the raw method) with each method probabilities and is the one to use for calibration-only claims. Descriptive only; not a method selection."
    },
    "ev": {
     "races_with_full_odds": 832,
@@ -882,6 +937,61 @@
       }
      ]
     },
+    "bought_tickets_common_raw": {
+     "pairs": 3322,
+     "events": 22,
+     "brier": 0.00677356902922466,
+     "base_rate": 0.006622516556291391,
+     "rel": 0.0002442467997543343,
+     "res": 0.00006747443935062501,
+     "unc": 0.006578658830753037,
+     "wbv": 0.000029590627680611327,
+     "wbc": 0.000005726394806335222,
+     "residual": 0.000018137838067914212,
+     "identity_error": -2.667137344314341e-17,
+     "bins": [
+      {
+       "lower": 0,
+       "upper": 0.01,
+       "n": 1246,
+       "mean_forecast": 0.006173397623892308,
+       "observed_rate": 0.0008025682182985554,
+       "events": 1
+      },
+      {
+       "lower": 0.01,
+       "upper": 0.02,
+       "n": 817,
+       "mean_forecast": 0.014506686106725182,
+       "observed_rate": 0.004895960832313341,
+       "events": 4
+      },
+      {
+       "lower": 0.02,
+       "upper": 0.05,
+       "n": 1061,
+       "mean_forecast": 0.031233062332006317,
+       "observed_rate": 0.00942507068803016,
+       "events": 10
+      },
+      {
+       "lower": 0.05,
+       "upper": 0.1,
+       "n": 192,
+       "mean_forecast": 0.061740287258412574,
+       "observed_rate": 0.036458333333333336,
+       "events": 7
+      },
+      {
+       "lower": 0.1,
+       "upper": 0.2,
+       "n": 6,
+       "mean_forecast": 0.1100465940309975,
+       "observed_rate": 0,
+       "events": 0
+      }
+     ]
+    },
     "pick6_set": {
      "pairs": 1310,
      "events": 439,
@@ -945,7 +1055,7 @@
       }
      ]
     },
-    "note": "Exact Brier from individual pairs; REL/RES/UNC are grouped by the fixed edges; residual = WBV - 2*WBC (within-bin forecast variation). all_combinations is scaled by 120 so brier equals the mean race Brier. Descriptive only; not a method selection."
+    "note": "Exact Brier from individual pairs; REL/RES/UNC are grouped by the fixed edges; residual = WBV - 2*WBC (within-bin forecast variation; 0 when forecasts are constant within bins, but can also be 0 by cancellation). all_combinations is scaled by 120 so brier equals the mean race Brier. bought_tickets are the tickets each method itself selects by EV, so they are DIFFERENT cohorts across methods (counts differ) and are not a calibration-only comparison; bought_tickets_common_raw scores the same fixed tickets (those selected by the raw method) with each method probabilities and is the one to use for calibration-only claims. Descriptive only; not a method selection."
    },
    "ev": {
     "races_with_full_odds": 832,
@@ -1309,6 +1419,61 @@
       }
      ]
     },
+    "bought_tickets_common_raw": {
+     "pairs": 3322,
+     "events": 22,
+     "brier": 0.006765332881689099,
+     "base_rate": 0.006622516556291391,
+     "rel": 0.0002320490674245435,
+     "res": 0.00007060960515666008,
+     "unc": 0.006578658830753037,
+     "wbv": 0.000028965753479466765,
+     "wbc": 0.0000018655824056414055,
+     "residual": 0.000025234588668179153,
+     "identity_error": -4.800982745037374e-18,
+     "bins": [
+      {
+       "lower": 0,
+       "upper": 0.01,
+       "n": 1228,
+       "mean_forecast": 0.006268330145248119,
+       "observed_rate": 0.0008143322475570033,
+       "events": 1
+      },
+      {
+       "lower": 0.01,
+       "upper": 0.02,
+       "n": 843,
+       "mean_forecast": 0.014516775924471164,
+       "observed_rate": 0.004744958481613286,
+       "events": 4
+      },
+      {
+       "lower": 0.02,
+       "upper": 0.05,
+       "n": 1062,
+       "mean_forecast": 0.03106352451771702,
+       "observed_rate": 0.009416195856873822,
+       "events": 10
+      },
+      {
+       "lower": 0.05,
+       "upper": 0.1,
+       "n": 184,
+       "mean_forecast": 0.06090355187283297,
+       "observed_rate": 0.03804347826086957,
+       "events": 7
+      },
+      {
+       "lower": 0.1,
+       "upper": 0.2,
+       "n": 5,
+       "mean_forecast": 0.10956855125229707,
+       "observed_rate": 0,
+       "events": 0
+      }
+     ]
+    },
     "pick6_set": {
      "pairs": 1310,
      "events": 439,
@@ -1372,7 +1537,7 @@
       }
      ]
     },
-    "note": "Exact Brier from individual pairs; REL/RES/UNC are grouped by the fixed edges; residual = WBV - 2*WBC (within-bin forecast variation). all_combinations is scaled by 120 so brier equals the mean race Brier. Descriptive only; not a method selection."
+    "note": "Exact Brier from individual pairs; REL/RES/UNC are grouped by the fixed edges; residual = WBV - 2*WBC (within-bin forecast variation; 0 when forecasts are constant within bins, but can also be 0 by cancellation). all_combinations is scaled by 120 so brier equals the mean race Brier. bought_tickets are the tickets each method itself selects by EV, so they are DIFFERENT cohorts across methods (counts differ) and are not a calibration-only comparison; bought_tickets_common_raw scores the same fixed tickets (those selected by the raw method) with each method probabilities and is the one to use for calibration-only claims. Descriptive only; not a method selection."
    },
    "ev": {
     "races_with_full_odds": 832,
@@ -1751,6 +1916,61 @@
       }
      ]
     },
+    "bought_tickets_common_raw": {
+     "pairs": 3322,
+     "events": 22,
+     "brier": 0.006774605893648888,
+     "base_rate": 0.006622516556291391,
+     "rel": 0.00024524536754394634,
+     "res": 0.00006747443935062501,
+     "unc": 0.006578658830753037,
+     "wbv": 0.00002976434275515071,
+     "wbc": 0.000005794104026302969,
+     "residual": 0.00001817613470252947,
+     "identity_error": -1.530080315920168e-17,
+     "bins": [
+      {
+       "lower": 0,
+       "upper": 0.01,
+       "n": 1246,
+       "mean_forecast": 0.006157524992389118,
+       "observed_rate": 0.0008025682182985554,
+       "events": 1
+      },
+      {
+       "lower": 0.01,
+       "upper": 0.02,
+       "n": 817,
+       "mean_forecast": 0.014499494507875417,
+       "observed_rate": 0.004895960832313341,
+       "events": 4
+      },
+      {
+       "lower": 0.02,
+       "upper": 0.05,
+       "n": 1061,
+       "mean_forecast": 0.03126948761988283,
+       "observed_rate": 0.00942507068803016,
+       "events": 10
+      },
+      {
+       "lower": 0.05,
+       "upper": 0.1,
+       "n": 192,
+       "mean_forecast": 0.06189517619467811,
+       "observed_rate": 0.036458333333333336,
+       "events": 7
+      },
+      {
+       "lower": 0.1,
+       "upper": 0.2,
+       "n": 6,
+       "mean_forecast": 0.11038449917737082,
+       "observed_rate": 0,
+       "events": 0
+      }
+     ]
+    },
     "pick6_set": {
      "pairs": 1310,
      "events": 439,
@@ -1814,7 +2034,7 @@
       }
      ]
     },
-    "note": "Exact Brier from individual pairs; REL/RES/UNC are grouped by the fixed edges; residual = WBV - 2*WBC (within-bin forecast variation). all_combinations is scaled by 120 so brier equals the mean race Brier. Descriptive only; not a method selection."
+    "note": "Exact Brier from individual pairs; REL/RES/UNC are grouped by the fixed edges; residual = WBV - 2*WBC (within-bin forecast variation; 0 when forecasts are constant within bins, but can also be 0 by cancellation). all_combinations is scaled by 120 so brier equals the mean race Brier. bought_tickets are the tickets each method itself selects by EV, so they are DIFFERENT cohorts across methods (counts differ) and are not a calibration-only comparison; bought_tickets_common_raw scores the same fixed tickets (those selected by the raw method) with each method probabilities and is the one to use for calibration-only claims. Descriptive only; not a method selection."
    },
    "ev": {
     "races_with_full_odds": 832,
@@ -2231,6 +2451,61 @@
       }
      ]
     },
+    "bought_tickets_common_raw": {
+     "pairs": 3322,
+     "events": 22,
+     "brier": 0.006813144783778156,
+     "base_rate": 0.006622516556291391,
+     "rel": 0.0002809038607840272,
+     "res": 0.000048073820788140856,
+     "unc": 0.006578658830753037,
+     "wbv": 0.0000306310364522482,
+     "wbc": 0.000014487561711507466,
+     "residual": 0.0000016559130292326599,
+     "identity_error": -6.098637220230962e-19,
+     "bins": [
+      {
+       "lower": 0,
+       "upper": 0.01,
+       "n": 1205,
+       "mean_forecast": 0.006440535373248521,
+       "observed_rate": 0.0016597510373443983,
+       "events": 2
+      },
+      {
+       "lower": 0.01,
+       "upper": 0.02,
+       "n": 1253,
+       "mean_forecast": 0.014412978377926787,
+       "observed_rate": 0.004788507581803671,
+       "events": 6
+      },
+      {
+       "lower": 0.02,
+       "upper": 0.05,
+       "n": 598,
+       "mean_forecast": 0.031124952284012606,
+       "observed_rate": 0.011705685618729096,
+       "events": 7
+      },
+      {
+       "lower": 0.05,
+       "upper": 0.1,
+       "n": 256,
+       "mean_forecast": 0.06608639431201487,
+       "observed_rate": 0.02734375,
+       "events": 7
+      },
+      {
+       "lower": 0.1,
+       "upper": 0.2,
+       "n": 10,
+       "mean_forecast": 0.13408606064317308,
+       "observed_rate": 0,
+       "events": 0
+      }
+     ]
+    },
     "pick6_set": {
      "pairs": 1310,
      "events": 439,
@@ -2294,7 +2569,7 @@
       }
      ]
     },
-    "note": "Exact Brier from individual pairs; REL/RES/UNC are grouped by the fixed edges; residual = WBV - 2*WBC (within-bin forecast variation). all_combinations is scaled by 120 so brier equals the mean race Brier. Descriptive only; not a method selection."
+    "note": "Exact Brier from individual pairs; REL/RES/UNC are grouped by the fixed edges; residual = WBV - 2*WBC (within-bin forecast variation; 0 when forecasts are constant within bins, but can also be 0 by cancellation). all_combinations is scaled by 120 so brier equals the mean race Brier. bought_tickets are the tickets each method itself selects by EV, so they are DIFFERENT cohorts across methods (counts differ) and are not a calibration-only comparison; bought_tickets_common_raw scores the same fixed tickets (those selected by the raw method) with each method probabilities and is the one to use for calibration-only claims. Descriptive only; not a method selection."
    },
    "ev": {
     "races_with_full_odds": 832,
