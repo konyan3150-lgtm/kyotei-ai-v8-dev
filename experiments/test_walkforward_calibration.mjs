@@ -61,4 +61,15 @@ function race(date,i,{sharpen=.5}={}){
 // A single tied group with mixed labels gets exactly hits/count (before the floor).
 {const rs=[0,1,2,3].map(i=>({baseline_distribution:combos.map(c=>({combo:c,prob:1/120})),outcome:{result:combos[i]}}));
  const I=fitIsotonic(rs);assert.equal(I.blocks,1);assert.ok(Math.abs(I.map(1/120)-4/480)<1e-15);}
+// Brier diagnostic integration: counts and scaling match the report, identity holds, the common cohort is the same for every method.
+{const rs=[];let i=0;for(const d of ['20261001','20261002','20261003'])for(let k=0;k<160;k++)rs.push(race(d,i++));
+ const out=walkForward(rs),n=out.generated_from.tested_races,common=new Set();
+ for(const m of WF_POLICY.methods){const s=out.summary[m],d=s.brier_diagnostic,A=d.all_combinations;
+   assert.equal(A.pairs,n*120);assert.equal(A.scale,120);assert.ok(Math.abs(A.brier-s.brier)<1e-12,'scaled Brier equals mean race Brier');assert.equal(A.events,n);
+   assert.equal(d.top_ticket.pairs,n);assert.equal(d.pick6_set.pairs,n);assert.equal(d.pick6_set.events,s.pick6_set.hits);assert.equal(d.bought_tickets.pairs,s.bought_tickets.tickets);
+   for(const x of [A,d.top_ticket,d.pick6_set,d.bought_tickets,d.bought_tickets_common_raw])if(x.pairs)assert.ok(Math.abs(x.brier-(x.rel-x.res+x.unc+x.wbv-2*x.wbc))<1e-9);
+   common.add(`${d.bought_tickets_common_raw.pairs}/${d.bought_tickets_common_raw.events}`);}
+ assert.equal(common.size,1,'common raw cohort has the same tickets and hits for every method');
+ assert.ok(out.summary.raw.brier_diagnostic.bought_tickets_common_raw.pairs>0);
+ assert.equal(out.summary.raw.brier_diagnostic.bought_tickets_common_raw.brier,out.summary.raw.brier_diagnostic.bought_tickets.brier);}
 console.log('walk-forward calibration OK: isotonic order-invariant with tied probabilities (aggregated before weighted PAV),  temperature recovery, Platt/isotonic validity and monotonicity, metrics, warm-up, prior-dates-only fits (no leakage from later outcomes), eligibility filter');

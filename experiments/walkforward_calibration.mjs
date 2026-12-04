@@ -22,6 +22,7 @@ import path from 'node:path';
 import {auditRecord} from './shadow_diagnostics.mjs';
 import {evTickets} from './ev_drift.mjs';
 import {riskMetrics} from './variant_risk.mjs';
+import {walkforwardBrierDiagnostic} from './brier_diagnostic.mjs';
 
 export const WF_POLICY=Object.freeze({version:'walkforward-calibration-v1',minPriorRaces:300,recentRaces:300,eps:1e-15,
   methods:['raw','temperature','temperature_recent','platt','isotonic'],maxDates:20,eceEdges:[0,.005,.01,.02,.05,.1,.2,.3,1.0000001]});
@@ -103,7 +104,7 @@ function evOutcome(r,dist){
   if(t.status!=='shadow_estimate_uncalibrated')return null;
   const hit=t.items.some(x=>x.combo===r.outcome.result);
   return {date:r.date,stadium:r.stadium,race:r.race,closed_at:String(r.closed_at),investment:t.investment,payout:hit?r.outcome.amount:0,hit:hit&&t.items.length>0,tickets:t.items.length,
-    ticket_pairs:t.items.map(x=>[x.prob,Number(x.combo===r.outcome.result)])};
+    ticket_pairs:t.items.map(x=>[x.prob,Number(x.combo===r.outcome.result)]),ticket_combos:t.items.map(x=>x.combo)};
 }
 
 // --- walk-forward ------------------------------------------------------------------------------------------------
@@ -112,7 +113,7 @@ export function walkForward(records,{policy=WF_POLICY}={}){
   // Only the first maxDates dates with eligible races (the training window of the pre-registered forward tests);
   // later dates belong to those tests and are not used for exploration here.
   const dates=[...new Set(all.map(r=>r.date))].slice(0,policy.maxDates),inWindow=new Set(dates),rs=all.filter(r=>inWindow.has(r.date));
-  const acc=Object.fromEntries(policy.methods.map(m=>[m,{races:0,log_loss:0,brier:0,top1:0,top6:0,pairs:[],top_pairs:[],bought_pairs:[],set_pairs:[],ev:[]}]));
+  const acc=Object.fromEntries(policy.methods.map(m=>[m,{races:0,log_loss:0,brier:0,top1:0,top6:0,pairs:[],top_pairs:[],bought_pairs:[],set_pairs:[],common_bought_pairs:[],ev:[]}]));
   const daily=[],fits=[];
   for(const date of dates){
     const prior=rs.filter(r=>r.date<date),test=rs.filter(r=>r.date===date);
@@ -121,6 +122,8 @@ export function walkForward(records,{policy=WF_POLICY}={}){
     const cal={raw:{apply:d=>d},temperature:fitTemperature(prior),temperature_recent:fitTemperature(recent),platt:fitPlatt(prior),isotonic:fitIsotonic(prior)};
     fits.push({date,prior_races:prior.length,temperature:cal.temperature.t,temperature_recent:cal.temperature_recent.t,platt:{a:cal.platt.a,b:cal.platt.b},isotonic_blocks:cal.isotonic.blocks});
     const day={date,races:test.length,status:'tested',prior_races:prior.length,methods:{}};
+    // Fixed common cohort for the Brier diagnostic: the EV tickets the raw method selects, scored by every method.
+    const rawTickets=new Map(test.map(r=>[r,evOutcome(r,r.baseline_distribution)?.ticket_combos||[]]));
     for(const m of policy.methods){
       const A=acc[m];let ll=0;const evs=[];
       for(const r of test){
@@ -131,6 +134,7 @@ export function walkForward(records,{policy=WF_POLICY}={}){
         // The saved 6-pick recommendation as one set: P(any of the 6 hits) = sum of their probabilities (distinct outcomes).
         const picks=new Set(r.baseline_picks);A.set_pairs.push([dist.filter(c=>picks.has(c.combo)).reduce((a,c)=>a+c.prob,0),Number(picks.has(r.outcome.result))]);
         const e=evOutcome(r,dist);if(e){A.ev.push(e);evs.push(e);A.bought_pairs.push(...e.ticket_pairs);}
+        const pm=new Map(dist.map(c=>[c.combo,c.prob]));for(const c of rawTickets.get(r))A.common_bought_pairs.push([pm.get(c),Number(c===r.outcome.result)]);
       }
       const inv=evs.reduce((s,e)=>s+e.investment,0),pay=evs.reduce((s,e)=>s+e.payout,0);
       day.methods[m]={log_loss:ll/test.length,ev_races:evs.length,bought:evs.filter(e=>e.investment>0).length,investment:inv,payout:pay};
@@ -144,6 +148,7 @@ export function walkForward(records,{policy=WF_POLICY}={}){
       ece_all_combinations:ece(A.pairs).ece,ece_bins:ece(A.pairs).bins,
       // The all-combination ECE is near 0 even for a uniform 1/120 forecast; these two show calibration where it matters.
       top_ticket:calibrationSummary(A.top_pairs),bought_tickets:calibrationSummary(A.bought_pairs),pick6_set:calibrationSummary(A.set_pairs),
+      brier_diagnostic:walkforwardBrierDiagnostic(A,WF_POLICY.eceEdges),
       ev:{races_with_full_odds:A.ev.length,bought_races:bought.length,tickets:bought.reduce((s,e)=>s+e.tickets,0),hits:bought.filter(e=>e.hit).length,investment:inv,payout:pay,roi:inv?pay/inv:null,profit:pay-inv,max_drawdown:risk.max_drawdown,max_consecutive_misses:risk.max_consecutive_misses,worst_day_profit:risk.worst_day_profit}};
   }
   const tested=daily.filter(d=>d.status==='tested');
