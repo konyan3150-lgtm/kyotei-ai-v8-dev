@@ -3,6 +3,12 @@ Updated 2026-12-04 JST (Claude: Cloudflare closed, integration to be removed; PR
 
 Use this file as a shared coordination log, not an automatic agent trigger. Read latest main and open PRs before starting. Record owner, scope, base SHA, status and resulting PR; avoid concurrent edits to the same files. Use separate branches and review before merging. Never change live or frozen prospective policies without explicit approval.
 
+## DEV collection coverage (ChatGPT, 2026-12-05 JST)
+- Owner: ChatGPT / status: draft / base: f40d58e6 / branch: `codex/dev-preclose-coverage-deadline-20261205`.
+- Scope: `experiments/collection_daily.mjs` and its test. Count a snapshot toward closed-program coverage only if it precedes both recorded and current program deadlines. Saved records and frozen evaluation policies are unaffected.
+- Evidence: the synthetic schedule-correction case counted 3 of 4 races before the fix and 1 of 4 afterward. The 2026-12-05 archive and program, scored at 22:25 JST, produced 61 of 167 closed races both before and after. The 106 observed gaps require separate investigation.
+- Tests: all 34 `experiments/test_*.mjs` scripts, `tests/selection-analysis.mjs`, and `git diff --check` passed.
+
 ## Completed (ChatGPT)
 - d622851c: dev/brier-decomposition-20261204.md: descriptive binned decomposition on 1,310 historical test races. Isotonic lower grouped REL; not evidence of prospective superiority. Residual explicitly retained.
 
