@@ -17,14 +17,17 @@ export function collectionDaily(records, {now = Date.now(), program, date, cance
   if (program?.programs?.stadiums && /^\d{8}$/.test(String(date))) {
     const g = group(date);g.closed_program_races=0;g.recorded_closed_races=0;
     for (const [stadium,v] of Object.entries(program.programs.stadiums)) for (const [race,r] of Object.entries(v.races || {})) {
-      if (String(r.date || '').replaceAll('-','') !== date || !Number.isFinite(close(r.closed_at)) || close(r.closed_at) > now || r.cancelled === true || cancelled?.[Number(stadium)]?.[Number(race)]?.cancelled === true) continue;
+      const programDeadline = close(r.closed_at);
+      if (String(r.date || '').replaceAll('-','') !== date || !Number.isFinite(programDeadline) || programDeadline > now || r.cancelled === true || cancelled?.[Number(stadium)]?.[Number(race)]?.cancelled === true) continue;
       const key = `${date}_${Number(stadium)}_${Number(race)}`;
       g.closed_program_races++;
       const saved=records?.[key];
-      if (saved && Number.isFinite(Date.parse(saved.saved_at)) && Date.parse(saved.saved_at) < close(saved.closed_at)) g.recorded_closed_races++;
+      const savedAt = Date.parse(saved?.saved_at);
+      // A counted snapshot must precede both known deadlines if the schedule was corrected.
+      if (Number.isFinite(savedAt) && savedAt < Math.min(programDeadline, close(saved?.closed_at))) g.recorded_closed_races++;
       else g.unrecorded.push({stadium:Number(stadium),race:Number(race)});
     }
     g.unrecorded_closed_races=g.unrecorded.length;
   }
-  return {checked_at:new Date(now).toISOString(),days,limitation:'Unrecorded closed races are coverage gaps, not proof of collector failure. Historical program denominators are unknown. Cancelled and excluded records are separate. No predictions reconstructed.'};
+  return {checked_at:new Date(now).toISOString(),days,limitation:'Unrecorded closed races are coverage gaps, not proof of collector failure. Coverage requires saving before both the stored and current program deadlines. Historical program denominators are unknown. Cancelled and excluded records are separate. No predictions reconstructed.'};
 }
