@@ -16,6 +16,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   fixture.collection_daily={days:{20261007:{saved:2,preclose_saved:2,settled:1,pending:1,overdue:1,unrecorded_closed_races:3},20261006:{saved:1,preclose_saved:1,settled:1,pending:0,overdue:0,unrecorded_closed_races:null}}};
   fixture.st_diagnostics={counts:{eligible:2,negative_st:3,out_of_range:0,missing_or_unparseable:1}};
   fixture.collection_gaps={reasons:{not_observed_unknown:3}};
+  fixture.health.unrecorded_closed_races=3;
+  fixture.health.status='needs_attention';
   fixture.variants.arms.budget.six_equal={races:1,hit_rate:1,roi:2,investment:600,payout:1200,risk:{max_consecutive_misses:2,max_drawdown:1800}};
   fixture.variants.daily={20261007:{budget:{six_equal:{investment:600,payout:1200}}}};
   fixture.selection_diagnostics={summary:{races:2,dates:1},axes:{decision:[{key:'confidence_yes',races:2,dates:1,hit_rate:.5,roi:1.25,profit:300,max_payout_share:1}],wind:[{key:'unknown',races:2,dates:1,hit_rate:.5,roi:1.25,profit:300,max_payout_share:1}]}};
@@ -24,6 +26,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   fixture.odds_diagnostics={counts:{eligible_races:355,odds_missing_stale_or_postclose:154,odds_incomplete:1},scopes:{six_equal:{summary:{races:355,tickets:2130,dates:5},by_odds:[bucket],by_probability:[{...bucket,lower:0,upper:.01}]},ev_saved:{summary:{races:354,tickets:1416,dates:5},by_odds:[bucket],by_probability:[{...bucket,lower:0,upper:.01}]},all_combinations:{summary:{races:355,tickets:42600,dates:5},by_odds:[{...bucket,roi:undefined,profit:undefined,estimated_roi:undefined}],by_probability:[]}}};
   fixture.odds_cap={test_races:1,test_dates:['20261011'],ready_for_review:false,arms:Object.fromEntries(['reference','cap_100','cap_50','cap_30'].map((key,i)=>[key,{bought_races:1,skipped_races:0,hit_rate:1,roi:760/(400-i*100),profit:760-(400-i*100),investment:400-i*100,payout:760,risk:{max_drawdown:0,max_consecutive_misses:0}}]))};
   await page.locator('#refresh').click();await page.waitForFunction(()=>document.querySelector('#dailyCollection').children.length===2);
+  assert.match(await page.locator('#health li').filter({hasText:'締切済みレースの保存欠損'}).innerText(),/3R/);
+  assert.match(await page.locator('#connection').innerText(),/確認が必要/);
   assert.ok((await page.locator('#readiness').innerText()).includes('30倍未満'));assert.ok((await page.locator('#readiness').innerText()).includes('投資 ¥100・払戻 ¥760'));assert.ok((await page.locator('#readiness').innerText()).includes('判断保留。'));
   await page.locator('summary').filter({hasText:'日別の保存'}).click();
   assert.ok((await page.locator('#dailyCollection').innerText()).includes('未確認'));
@@ -40,7 +44,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   await page.locator('#oddsScope').selectOption('all_combinations');await page.locator('#oddsAxis').selectOption('by_odds');assert.ok((await page.locator('#oddsRows').innerText()).includes('—'));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await page.screenshot({path:'ui-screenshots/odds-diagnostics-mobile.png',fullPage:true});
   fixture.odds_calibration={model_fitted_at:new Date().toISOString(),test_dates:['20261021'],test_races:30,ready_for_review:false,arms:{raw:{bought_races:30,roi:.7},calibrated:{bought_races:15,roi:1.1}}};await page.locator('#refresh').click();await page.waitForFunction(()=>document.querySelector('#readiness').textContent.includes('補正を固定済み'));assert.ok((await page.locator('#readiness').innerText()).includes('まだ改善の判断は保留'));assert.ok((await page.locator('#readiness').innerText()).includes('補正後 15R'));
-  const freshTime=fixture.health.checked_at;fixture.health.checked_at=new Date(Date.now()-21*60000).toISOString();await page.locator('#refresh').click();await page.waitForFunction(()=>document.querySelector('#connection').textContent.includes('遅れ'));fixture.health.checked_at=freshTime;
+  const freshTime=fixture.health.checked_at;fixture.health.checked_at=new Date(Date.now()-21*60000).toISOString();await page.locator('#refresh').click();await page.waitForFunction(()=>document.querySelector('#connection').textContent.includes('遅れ'));assert.match(await page.locator('#connection').innerText(),/確認が必要/);fixture.health.checked_at=freshTime;
   fail=true;await page.locator('#refresh').click();await page.waitForFunction(()=>!document.querySelector('#refresh').disabled);
   assert.equal(await page.locator('#error').isVisible(),true);assert.equal(await page.locator('.count').count(),6);
   fail=false;await page.locator('#refresh').click();await page.waitForFunction(()=>document.querySelector('#error').hidden);await page.locator('#six').click();
