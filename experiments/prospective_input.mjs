@@ -31,7 +31,11 @@ export function checkedOutcome(race){
  if(!Array.isArray(race?.boats)||!race.boats.length||!race.payouts?.trifecta?.length)return {eligible:false,pending:true};
  const ranks=race.boats.map(b=>b.racer_place_number);
  const completeNormal=race.boats.length===6&&new Set(ranks).size===6&&ranks.every(n=>Number.isInteger(n)&&n>=1&&n<=6);
- if(completeNormal)return historicalOutcome(race);
+ if(completeNormal){
+  const outcome=historicalOutcome(race);
+  // Complete ranks can still disagree with the payout. Let the collector verify the official individual result.
+  return outcome.eligible?outcome:{...outcome,pending:true};
+ }
  const confirmed=race.source==='verified official daily K'||ranks.some(n=>Number.isInteger(n)&&n>6);
  if(confirmed)return {eligible:false,exclude:true,confirmed:true,reason:'confirmed_special_result_or_possible_refund'};
  return {eligible:false,pending:true};
