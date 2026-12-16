@@ -75,9 +75,13 @@ export function oddsCalibrationReport(records,prepared){
  if(!rs.length)return base;
  base.arms={};for(const arm of ['raw','calibrated']){
   const events=rs.map(r=>({...r,...(arm==='raw'?r.outcome.value_metrics.baseline:r.outcome.odds_calibration)})),bought=events.filter(r=>r.investment>0),investment=events.reduce((s,r)=>s+r.investment,0),payout=events.reduce((s,r)=>s+r.payout,0);
+  const [largestPayout=0,secondLargestPayout=0]=bought.map(r=>r.payout).sort((a,b)=>b-a);
   const probabilityMetrics=rs.map(r=>arm==='raw'?r.outcome.metrics.baseline:r.outcome.odds_calibration);
   base.arms[arm]={eligible_races:rs.length,bought_races:bought.length,skipped_races:rs.length-bought.length,hits:bought.filter(r=>r.hit).length,hit_rate:bought.length?bought.filter(r=>r.hit).length/bought.length:null,
-   investment,payout,profit:payout-investment,roi:investment?payout/investment:null,log_loss:probabilityMetrics.reduce((s,r)=>s+r.log_loss,0)/rs.length,brier:probabilityMetrics.reduce((s,r)=>s+r.brier,0)/rs.length,risk:riskMetrics(bought)};
+   investment,payout,profit:payout-investment,roi:investment?payout/investment:null,
+   largest_payout:largestPayout,roi_without_top1:investment?(payout-largestPayout)/investment:null,
+   roi_without_top2:investment?(payout-largestPayout-secondLargestPayout)/investment:null,
+   log_loss:probabilityMetrics.reduce((s,r)=>s+r.log_loss,0)/rs.length,brier:probabilityMetrics.reduce((s,r)=>s+r.brier,0)/rs.length,risk:riskMetrics(bought)};
  }
  return base;
 }

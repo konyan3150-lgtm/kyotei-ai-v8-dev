@@ -19,6 +19,18 @@ assert.equal(captureOddsCalibration({...r,odds_snapshot_at:'2026-10-21T00:40:00Z
 assert.equal(oddsCalibrationReport(records,fitted).test_races,0);assert.equal(settleOddsCalibration(r),null);
 r.odds_calibration_shadow=captureOddsCalibration(r,fitted.model);assert.ok(r.odds_calibration_shadow);r.outcome.odds_calibration=settleOddsCalibration(r);assert.ok(r.outcome.odds_calibration);assert.equal(r.outcome.odds_calibration.investment,0);
 const one=oddsCalibrationReport({r},fitted);assert.equal(one.test_races,1);assert.equal(one.ready_for_review,false);assert.equal(one.arms.raw.bought_races,1);assert.equal(one.arms.calibrated.bought_races,0);assert.equal(one.arms.calibrated.roi,null);assert.equal(one.production_changed,false);
+assert.equal(one.arms.raw.largest_payout,0);
+assert.equal(one.arms.raw.roi_without_top2,0);
+assert.equal(one.arms.calibrated.roi_without_top1,null);
+assert.equal(one.arms.calibrated.roi_without_top2,null);
+const concentration=[100,1100,400].map((payout,i)=>{
+ const entry=structuredClone(r);entry.race=String(i+1);entry.outcome.value_metrics.baseline={investment:400,payout,hit:true};return entry;
+});
+const raw=oddsCalibrationReport(concentration,fitted).arms.raw;
+assert.equal(raw.roi,1600/1200);
+assert.equal(raw.largest_payout,1100);
+assert.equal(raw.roi_without_top1,500/1200);
+assert.equal(raw.roi_without_top2,100/1200);
 const test={};for(let day=21;day<=25;day++)for(let n=1;n<=30;n++){const x=fixture(day,n);x.odds_calibration_shadow=captureOddsCalibration(x,fitted.model);x.outcome.odds_calibration=settleOddsCalibration(x);test[`${day}_${n}`]=x;}
 const checked=oddsCalibrationReport(test,fitted);assert.equal(checked.test_races,150);assert.equal(checked.test_dates.length,5);assert.equal(checked.ready_for_review,true);assert.equal(checked.production_changed,false);
 assert.equal(checked.robust_ev.test_races,150);assert.equal(checked.robust_ev.ready_for_review,true);
