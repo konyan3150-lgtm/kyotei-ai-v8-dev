@@ -9,7 +9,7 @@ export function hitRate(arm,value=false){const n=value?arm?.bought_races:arm?.ra
 export function status(d,now=Date.now()){
   const checked=Date.parse(d.health?.checked_at),age=(now-checked)/60000;
   if(!Number.isFinite(checked)||age< -1)return {text:'収集時刻を確認してください',kind:'warn'};
-  if((d.invalid||0)>0||d.health?.status==='needs_attention')return {text:'確認が必要',kind:'warn'};
+  if((d.invalid||0)>0||d.health?.status==='needs_attention')return {text:age>20?'確認が必要・更新が遅れています':'確認が必要',kind:'warn'};
   if(Number.isFinite(age)&&age>20)return {text:'更新が遅れています',kind:'warn'};
   return {text:'収集中・比較は検証段階',kind:'good'};
 }
@@ -32,6 +32,8 @@ function render(){
   const health=document.getElementById('health');health.replaceChildren();
   const info=(title,detail)=>{const li=element('li');li.append(element('strong',title),element('span',detail));health.append(li)};
   info('締切前の保存',`${d.health?.captured_preclose_races??0} / ${d.health?.eligible_preclose_races??0}R（現在の収集対象）`);
+  const closedGaps=d.health?.unrecorded_closed_races;
+  info('締切済みレースの保存欠損',closedGaps==null?'出走表との照合は未確認':`${closedGaps}R（当日の出走表と照合）`);
   const missing=d.health?.missing_preclose_records?.length||0,stale=d.health?.stale_preclose_records?.length||0;info('更新漏れ・遅れ',missing||stale?`保存漏れ ${missing}R・更新遅れ ${stale}R`:'今回の確認で検出なし');
   info('結果反映',d.health?.overdue_results?.length?`締切から30分以上の結果待ち ${d.health.overdue_results.length}R`:'30分以上の反映待ちは検出なし');
   const orig=d.health?.original_exhibition_status;info('周回・回り足・直線展示',orig==='captured_preclose'?'締切前の追加展示を取得':orig==='no_preclose_values'?'今回の対象に追加値なし':orig==='fetch_or_parse_error'?'取得または読み取りに失敗':orig?.startsWith('HTTP_')?'取得元からデータを受信できません':'未確認');

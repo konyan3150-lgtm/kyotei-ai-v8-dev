@@ -29,7 +29,7 @@ export function applyOriginal(program,text,date,capturedAt){
   }
   return {races,values,status:values?'captured_preclose':'no_preclose_values'};
 }
-export function health(records,{now=new Date(),eligibleKeys=[],originalStatus='unknown',programStatus='unknown'}={}){
+export function health(records,{now=new Date(),eligibleKeys=[],originalStatus='unknown',programStatus='unknown',unrecordedClosedRaces=null}={}){
   const overdue=[];
   for(const [key,r] of Object.entries(records)){
     if(r.outcome||r.cancelled)continue;
@@ -39,7 +39,7 @@ export function health(records,{now=new Date(),eligibleKeys=[],originalStatus='u
   const missing=eligibleKeys.filter(k=>!records[k]);
   const stale=eligibleKeys.filter(k=>records[k]&&(now.getTime()-Date.parse(records[k].last_checked_at||records[k].saved_at))>10*60000);
   return {checked_at:now.toISOString(),eligible_preclose_races:eligibleKeys.length,captured_preclose_races:eligibleKeys.length-missing.length,
-    missing_preclose_records:missing,stale_preclose_records:stale,overdue_results:overdue,original_exhibition_status:originalStatus,program_status:programStatus,
-    status:missing.length||stale.length||overdue.length||programStatus==='fetch_error'||originalStatus==='fetch_or_parse_error'||/^HTTP_5/.test(originalStatus)?'needs_attention':'ok',
+    missing_preclose_records:missing,stale_preclose_records:stale,unrecorded_closed_races:unrecordedClosedRaces,overdue_results:overdue,original_exhibition_status:originalStatus,program_status:programStatus,
+    status:missing.length||stale.length||unrecordedClosedRaces>0||overdue.length||programStatus==='fetch_error'||originalStatus==='fetch_or_parse_error'||/^HTTP_5/.test(originalStatus)?'needs_attention':'ok',
     limitation:'A report is refreshed only when the workflow runs; this alone cannot detect a completely stopped scheduler. No external notifications are sent.'};
 }
