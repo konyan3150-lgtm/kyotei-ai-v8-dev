@@ -1,0 +1,12 @@
+name: Wait for the DEV Pages artifact
+description: Confirm the artifact uploaded by this attempt is visible to the Actions artifact service.
+inputs:
+  name:
+    description: Name of the Pages artifact.
+    required: true
+  id:
+    description: Artifact ID returned by upload-pages-artifact.
+    required: true
+runs:
+  using: node24
+  main: wait-for-artifact.mjs
