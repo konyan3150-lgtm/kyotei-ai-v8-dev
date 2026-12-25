@@ -15,4 +15,13 @@ assert.equal(health({a:{closed_at:race.closed_at,outcome:{}}},{now:new Date('202
 assert.equal(health({a:{closed_at:race.closed_at,cancelled:{}}},{now:new Date('2026-10-03T05:31:00Z')}).overdue_results.length,0);
 assert.equal(health({},{originalStatus:'fetch_or_parse_error'}).status,'needs_attention');
 assert.equal(health({a:{closed_at:'2026-10-03 13:00:00',saved_at:'2026-10-03T02:00:00Z'}},{now:new Date('2026-10-03T02:31:00Z'),eligibleKeys:['a']}).stale_preclose_records.length,1);
+const afterClose={now:new Date('2026-12-07T12:51:32.780Z'),programStatus:'available'};
+const coverage=health({},{...afterClose,unrecordedClosedRaces:79});
+assert.equal(coverage.status,'needs_attention');
+assert.equal(coverage.unrecorded_closed_races,79);
+assert.deepEqual(coverage.missing_preclose_records,[]);
+assert.deepEqual(coverage.overdue_results,[]);
+assert.equal(health({},{...afterClose,unrecordedClosedRaces:0}).status,'ok');
+assert.equal(health({},{...afterClose,unrecordedClosedRaces:0}).unrecorded_closed_races,0);
+assert.equal(health({},afterClose).unrecorded_closed_races,null);
 console.log('Exhibition/health tests passed: quoted CSV, missing values, race/date/time gates, coverage and overdue result exclusion.');

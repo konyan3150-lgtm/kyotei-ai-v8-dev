@@ -194,8 +194,11 @@ export async function run() {
   }
   for(const [d,s] of stores)fs.writeFileSync(path.join(dir,d+'.json'),JSON.stringify(s)+'\n');
   const all=Object.assign({},...[...stores.values()].map(s=>s.records));
-  const report={calibration:calibrationReadiness(all),variants:evaluateVariants(all),cohort:COHORT,input_provenance:verified.proof,...evaluate(all),health:health(all,{now:new Date(),eligibleKeys,originalStatus,programStatus:program?'available':'program_unpublished'})};
-  report.collection_daily=collectionDaily(all,{now:Date.now(),program,date,cancelled:String(official.date)===date?official.races:{}});
+  const report={calibration:calibrationReadiness(all),variants:evaluateVariants(all),cohort:COHORT,input_provenance:verified.proof,...evaluate(all)};
+  const checkedAt=new Date();
+  report.collection_daily=collectionDaily(all,{now:checkedAt.getTime(),program,date,cancelled:String(official.date)===date?official.races:{}});
+  report.health=health(all,{now:checkedAt,eligibleKeys,originalStatus,programStatus:program?'available':'program_unpublished',
+    unrecordedClosedRaces:report.collection_daily.days[date]?.unrecorded_closed_races});
   report.st_diagnostics=stDiagnostics(all);
   report.learning_inputs={...learningInputReport(all),current_recent_source_status:recentStatus};
   report.odds_diagnostics=oddsDiagnostics(all);
