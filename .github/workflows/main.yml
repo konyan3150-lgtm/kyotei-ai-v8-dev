@@ -8,6 +8,7 @@ on:
       - main
     paths:
       - ".github/workflows/main.yml"
+      - "ops/dev-pages/**"
       - "results.html"
       - "results.css"
       - "results.mjs"
@@ -158,7 +159,8 @@ jobs:
           node experiments/test_final_odds_ev.mjs
           node experiments/test_odds_diagnostics.mjs
           node tests/selection-analysis.mjs
-          npm install --no-save --ignore-scripts playwright
+          node --test ops/dev-pages/test.mjs
+          npm install --no-save --ignore-scripts playwright @actions/artifact@6.3.1
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --directory site > /tmp/validation-server.log 2>&1 &
           node tests/validation-browser.cjs
@@ -176,10 +178,18 @@ jobs:
           enablement: true
 
       - name: Upload development site
+        id: upload
         uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages-${{ github.run_attempt }}
           path: site
+
+      - name: Wait for the development site artifact to be listed
+        timeout-minutes: 2
+        uses: ./ops/dev-pages
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          id: ${{ steps.upload.outputs.artifact_id }}
 
       - name: Deploy GitHub Pages
         id: deployment
