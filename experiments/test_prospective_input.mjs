@@ -13,9 +13,20 @@ console.log('Prospective gates passed: cohort separation, exact previous-day his
 
 const race={boats:[1,2,3,4,5,6].map(n=>({racer_boat_number:n,racer_place_number:n})),payouts:{trifecta:[{combination:'1-2-3',amount:1200}]}};
 assert.equal(checkedOutcome(race).amount,1200);race.boats[5].racer_place_number=14;assert.equal(checkedOutcome(race).exclude,true);assert.equal(checkedOutcome(null).pending,true);
-const {snapshot,evaluate}=await import('./repaired_expert_shadow.mjs');
+const {snapshot,evaluate,settle}=await import('./repaired_expert_shadow.mjs');
 const rows=[1,2,3,4,5,6].map(k=>({k:String(k),p:[.2,.2,.2]}));
 const excluded=snapshot({race:{date:'20261003',closed_at:'2026-10-03 10:00:00'},rows,expert:{version:2,weights:{},active:'normal'},date:'20261003',stadium:1,number:1,now:new Date('2026-10-03T00:50:00Z'),makeBets:()=>['1-2-3','1-2-4','1-2-5','1-2-6','1-3-2','1-3-4'].map(combo=>({combo}))});
+const pending=structuredClone(excluded);
+const fetchError={at:'2026-10-03T01:01:00.000Z',reason:'incomplete_tables'};
+pending.result_fetch_error=fetchError;
+assert.equal(settle(pending,{combination:'1-2-3',amount:0}),false);
+assert.deepEqual(pending.result_fetch_error,fetchError);
+assert.equal(settle(pending,{combination:'1-2-3',amount:1200,source:'verified official daily K'}),true);
+assert.equal(Object.hasOwn(pending,'result_fetch_error'),false);
+assert.equal(pending.outcome.metrics.baseline.payout,1200);
+assert.deepEqual(pending.baseline_picks,excluded.baseline_picks);
+assert.equal(settle(pending,{combination:'1-2-4',amount:900}),false);
+assert.equal(pending.outcome.result,'1-2-3');
 excluded.excluded={reason:'special_result_or_possible_refund'};excluded.outcome={excluded:true};
 const report=evaluate({x:excluded});assert.equal(report.excluded,1);assert.equal(report.invalid,0);assert.equal(report.settled,0);assert.equal(report.pending,0);
 console.log('Special-result exclusion remains outside paired diagnostics and ROI.');
