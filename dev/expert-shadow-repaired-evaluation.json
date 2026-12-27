@@ -181,14 +181,14 @@
         "gap": 0.25
       }
     },
-    "captured": 5576,
+    "captured": 5578,
     "invalid": 0,
     "settled": 5145,
-    "pending": 1,
+    "pending": 3,
     "excluded": 422,
     "st_eligible": 1702,
-    "st_missing": 3874,
-    "confident_captures": 2866,
+    "st_missing": 3876,
+    "confident_captures": 2868,
     "arms": {
       "st": {
         "st_0": {
@@ -5625,8 +5625,8 @@
       "course-stats": "6d154f5a35e4c7f7b0a52b54ae399d52c93d309f4e9c03b516eae9d450041a99",
       "venue-stats": "e8737dbe5b882e95c92198e60fa1e83e1d38cf0753af537f986e9d7cb66dfe3e",
       "technique-stats": "1c8fa9f7d199be9b7c013eb6ceaeec45025f9341eb4ab3fbe6ee0553a1693fec",
-      "odds": "1e464b8da8ecb8ed291778f30443fdb31f4a66e26734d732a9f5ffb4aa774e1b",
-      "official-previews": "2f567fbe308ae043a959773a3b8fc0068c0a2f11268d7ae7ecf2bf494877c691"
+      "odds": "645be5495a0397f4c512edeb6a2acf36ba3ae5ae1ee785e78de35268fefc6fcb",
+      "official-previews": "00d9160a0125d37fd71e68b83ccfe3cd454b3adf166dfcab2d215a4be3caeea1"
     }
   },
   "policy": {
@@ -5675,7 +5675,7 @@
     "status": "distribution_change_detected",
     "metrics": {
       "top_probability": {
-        "psi": 0.0808408314904538,
+        "psi": 0.07004141112201619,
         "warning": false
       },
       "inside_probability": {
@@ -5683,11 +5683,11 @@
         "warning": false
       },
       "expert_class": {
-        "psi": 1.2014138196695716,
+        "psi": 1.1476596762307965,
         "warning": true
       },
       "venue": {
-        "psi": 2.1668398797126533,
+        "psi": 2.1411708823996545,
         "warning": true
       }
     },
@@ -5697,7 +5697,7 @@
     "races_with_revisions": 1629,
     "preserved_previous_snapshots": 1861,
     "change_reasons": {
-      "first_capture": 5577,
+      "first_capture": 5579,
       "model_scores_changed": 1428,
       "odds_changed": 1599,
       "exhibition_changed": 1170,
@@ -5712,8 +5712,8 @@
   },
   "diagnostics": {
     "integrity": {
-      "saved": 5155,
-      "valid": 5155,
+      "saved": 5157,
+      "valid": 5157,
       "invalid": 0,
       "errors": []
     },
@@ -8475,12 +8475,12 @@
     },
     "promotion": "No automatic production promotion. Future chronological holdout evaluation is still required."
   },
-  "saved": 5577,
+  "saved": 5579,
   "excluded": 422,
   "settled": 5146,
   "cancelled": 8,
   "invalid": 0,
-  "pending": 1,
+  "pending": 3,
   "arms": {
     "baseline": {
       "races": 5146,
@@ -8504,20 +8504,26 @@
   "paired_hit_difference": 5,
   "interpretation": "Prospective paired shadow evaluation. No historical reconstruction or production promotion.",
   "health": {
-    "checked_at": "2026-12-26T23:23:22.454Z",
-    "eligible_preclose_races": 1,
-    "captured_preclose_races": 1,
+    "checked_at": "2026-12-27T00:20:49.526Z",
+    "eligible_preclose_races": 2,
+    "captured_preclose_races": 2,
     "missing_preclose_records": [],
     "stale_preclose_records": [],
-    "overdue_results": [],
+    "overdue_results": [
+      {
+        "key": "20261227_18_1",
+        "minutes_since_close": 45,
+        "level": "watch"
+      }
+    ],
     "original_exhibition_status": "HTTP_404",
     "program_status": "available",
-    "status": "ok",
+    "status": "needs_attention",
     "limitation": "A report is refreshed only when the workflow runs; this alone cannot detect a completely stopped scheduler. No external notifications are sent.",
     "revision_rejections": []
   },
   "collection_daily": {
-    "checked_at": "2026-12-26T23:23:22.458Z",
+    "checked_at": "2026-12-27T00:20:49.528Z",
     "days": {
       "20261003": {
         "saved": 134,
@@ -9710,18 +9716,31 @@
         "unrecorded": []
       },
       "20261227": {
-        "saved": 1,
-        "preclose_saved": 1,
+        "saved": 3,
+        "preclose_saved": 3,
         "settled": 0,
-        "pending": 1,
-        "overdue": 0,
+        "pending": 3,
+        "overdue": 1,
         "cancelled": 0,
         "excluded": 0,
         "invalid_time": 0,
-        "closed_program_races": 0,
-        "recorded_closed_races": 0,
-        "unrecorded_closed_races": 0,
-        "unrecorded": []
+        "closed_program_races": 4,
+        "recorded_closed_races": 1,
+        "unrecorded_closed_races": 3,
+        "unrecorded": [
+          {
+            "stadium": 10,
+            "race": 1
+          },
+          {
+            "stadium": 10,
+            "race": 2
+          },
+          {
+            "stadium": 18,
+            "race": 2
+          }
+        ]
       }
     },
     "limitation": "Unrecorded closed races are coverage gaps, not proof of collector failure. Historical program denominators are unknown. Cancelled and excluded records are separate. No predictions reconstructed."
@@ -9729,9 +9748,9 @@
   "st_diagnostics": {
     "counts": {
       "eligible": 1702,
-      "negative_st": 2425,
+      "negative_st": 2426,
       "out_of_range": 0,
-      "missing_or_unparseable": 1449
+      "missing_or_unparseable": 1450
     },
     "days": {
       "20261003": {
@@ -10246,9 +10265,9 @@
       },
       "20261227": {
         "eligible": 0,
-        "negative_st": 0,
+        "negative_st": 1,
         "out_of_range": 0,
-        "missing_or_unparseable": 1
+        "missing_or_unparseable": 2
       }
     },
     "invalid": 0,
@@ -10259,7 +10278,7 @@
     "policy": "recent-player-preclose-v1",
     "counts": {
       "not_captured": 692,
-      "captured": 4885,
+      "captured": 4887,
       "recent_history_unavailable": 0,
       "identity_missing_or_conflicting": 0,
       "invalid_capture": 0
@@ -10292,10 +10311,10 @@
       ]
     },
     "counts": {
-      "records": 5577,
+      "records": 5579,
       "eligible_races": 4447,
       "invalid_or_other_cohort": 0,
-      "not_settled_or_excluded": 431,
+      "not_settled_or_excluded": 433,
       "invalid_outcome": 0,
       "odds_missing_stale_or_postclose": 683,
       "odds_incomplete": 16,
@@ -10844,9 +10863,9 @@
       "max_odds_age_ms": 600000
     },
     "counts": {
-      "records": 5577,
+      "records": 5579,
       "invalid_or_other_cohort": 0,
-      "not_settled_or_excluded": 431,
+      "not_settled_or_excluded": 433,
       "invalid_outcome": 0,
       "odds_missing_stale_or_postclose": 683,
       "odds_incomplete": 16,
@@ -18762,7 +18781,7 @@
     ],
     "test_races": 2675,
     "excluded": {
-      "not_settled_or_refund": 195,
+      "not_settled_or_refund": 197,
       "invalid_capture": 0
     },
     "ready_for_review": true,
@@ -19476,7 +19495,7 @@
     "test_races": 2315,
     "excluded": {
       "not_eligible": 131,
-      "not_settled_or_refund": 173
+      "not_settled_or_refund": 175
     },
     "ready_for_review": true,
     "production_changed": false,
@@ -21470,7 +21489,7 @@
     },
     "excluded": {
       "invalid_capture": 0,
-      "pending": 1,
+      "pending": 3,
       "excluded": 430,
       "invalid_money": 0
     },
@@ -21478,20 +21497,37 @@
   },
   "collection_gaps": {
     "reasons": {
-      "not_observed_unknown": 0,
+      "not_observed_unknown": 3,
       "invalid_model_rows": 0,
       "snapshot_rejected": 0,
       "revision_rejected": 0,
       "observed_without_capture": 0
     },
-    "races": [],
+    "races": [
+      {
+        "key": "20261227_10_1",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261227_10_2",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      },
+      {
+        "key": "20261227_18_2",
+        "reason": "not_observed_unknown",
+        "last_observed_at": null
+      }
+    ],
     "limitation": "Only observed attempts establish a failure reason. No observation cannot distinguish collection start time, missed scheduling, or unavailable input. Historical predictions are never reconstructed."
   },
   "input_observations": {
     "date": "20261227",
-    "observed_races": 1,
+    "observed_races": 3,
     "official_preview_status": {
-      "no_record": 1
+      "no_record": 2,
+      "preclose_record": 1
     }
   }
 }
