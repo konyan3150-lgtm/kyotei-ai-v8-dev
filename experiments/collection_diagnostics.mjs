@@ -21,6 +21,30 @@ export function previewObservation(race,record,{now,date,fileDate}={}){
   const values=Array.from({length:6},(_,i)=>race.preview?.racers?.[String(i+1)]?.start_timing);
   return {checked_at:now,closed_at:race.closed_at,api_st_reason:stReason(values),official_st_reason:stReason(Array.from({length:6},(_,i)=>record?.racers?.[String(i+1)]?.start_timing)),official_preview_status:source,official_preview_at:record?.fetched_at||null};
 }
+export function oddsTimingStatus(record,saved){
+  if(!record)return 'missing_race';
+  const at=Date.parse(record.fetched_at);
+  if(!Number.isFinite(at)||!Number.isFinite(saved))return 'invalid_time';
+  if(at>saved)return 'future_time';
+  if(saved-at>10*60000)return 'stale_time';
+  return 'eligible_time';
+}
+export function oddsObservationStatus({fileDate,date,record,saved}){
+  if(!fileDate)return 'missing_feed_date';
+  if(String(fileDate)!==date)return 'wrong_feed_date';
+  return oddsTimingStatus(record,saved);
+}
+export function summarizeInputObservations(date,records){
+  const rows=Object.values(records);
+  const summary={date,observed_races:rows.length,official_preview_status:{},odds_capture_status:{}};
+  for(const row of rows){
+    const preview=row.official_preview_status;
+    const odds=row.odds_capture_status??'not_checked';
+    summary.official_preview_status[preview]=(summary.official_preview_status[preview]||0)+1;
+    summary.odds_capture_status[odds]=(summary.odds_capture_status[odds]||0)+1;
+  }
+  return summary;
+}
 export function observeCapture(store,key,observation,state){
   const prior=store[key];store[key]={...observation,first_checked_at:prior?.first_checked_at||observation.checked_at,attempts:(prior?.attempts||0)+1,state,ever_captured:state==='captured'||!!prior?.ever_captured};
 }
