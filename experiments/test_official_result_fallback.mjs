@@ -4,6 +4,16 @@ import {parseOfficialResult} from './official_result_fallback.mjs';
 import {checkedOutcome} from './prospective_input.mjs';
 const html=fs.readFileSync(new URL('./fixtures/official-result-20261003-23-1.html',import.meta.url),'utf8'),request={date:'20261003',stadium:23,race:1};
 const r=parseOfficialResult(html,request);assert.deepEqual(checkedOutcome(r),{eligible:true,combo:'2-1-4',amount:3480,winner:'2'});
+for (const trifecta of [
+  [{combination:'2-4-1',amount:3480}],
+  [{combination:'2-1-4',amount:0}],
+  [{combination:'2-1-4',amount:3480},{combination:'2-4-1',amount:6200}],
+]) {
+  const rejected=checkedOutcome({boats:r.boats,payouts:{trifecta}});
+  assert.equal(rejected.eligible,false);
+  assert.equal(rejected.pending,true,'Rejected ordinary result must reach the official fallback');
+  assert.equal(rejected.exclude,undefined);
+}
 assert.throws(()=>parseOfficialResult(html,{...request,race:2}),/identity/);
 assert.throws(()=>parseOfficialResult(html,{...request,date:'20261002'}),/identity/);
 assert.throws(()=>parseOfficialResult(html.replace('返還','不明'),request),/incomplete_tables/);
