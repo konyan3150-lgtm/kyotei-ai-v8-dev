@@ -9,11 +9,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   fixture.odds_cap={test_races:0,test_dates:[],ready_for_review:false,arms:{}};
   await page.route('https://raw.githubusercontent.com/**',route=>{urls.push(route.request().url());return fail?route.abort():route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixture)});});
   await page.goto(process.env.DASHBOARD_URL||'http://127.0.0.1:8765/validation.html');await page.waitForFunction(()=>document.querySelector('#counts').children.length===6);
-  assert.equal(await page.locator('.count').count(),6);assert.equal(await page.locator('#variantsTable tr').count(),3);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  assert.equal(await page.locator('.count').count(),6);assert.equal(await page.locator('.count span').nth(2).innerText(),'未確定');assert.equal(await page.locator('#variantsTable tr').count(),3);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   assert.ok((await page.locator('#readiness').innerText()).includes('150R必要'));assert.ok((await page.locator('#readiness').innerText()).includes('2026年10月11日'));
   fs.mkdirSync('ui-screenshots',{recursive:true});await page.screenshot({path:'ui-screenshots/validation-mobile.png',fullPage:true});
   await page.locator('#ev').click();assert.equal(await page.locator('#ev').getAttribute('aria-pressed'),'true');assert.ok((await page.locator('#comparisonNote').innerText()).includes('最大4点'));
-  fixture.collection_daily={days:{20261007:{saved:2,preclose_saved:2,settled:1,pending:1,overdue:1,unrecorded_closed_races:3},20261006:{saved:1,preclose_saved:1,settled:1,pending:0,overdue:0,unrecorded_closed_races:null}}};
+  fixture.collection_daily={days:{20261007:{saved:3,preclose_saved:3,settled:1,pending:2,pending_closed:1,overdue:1,unrecorded_closed_races:3},20261006:{saved:1,preclose_saved:1,settled:1,pending:0,overdue:0,unrecorded_closed_races:null}}};
   fixture.st_diagnostics={counts:{eligible:2,negative_st:3,out_of_range:0,missing_or_unparseable:1}};
   fixture.collection_gaps={reasons:{not_observed_unknown:3}};
   fixture.variants.arms.budget.six_equal={races:1,hit_rate:1,roi:2,investment:600,payout:1200,risk:{max_consecutive_misses:2,max_drawdown:1800}};
@@ -26,6 +26,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   await page.locator('#refresh').click();await page.waitForFunction(()=>document.querySelector('#dailyCollection').children.length===2);
   assert.ok((await page.locator('#readiness').innerText()).includes('30倍未満'));assert.ok((await page.locator('#readiness').innerText()).includes('投資 ¥100・払戻 ¥760'));assert.ok((await page.locator('#readiness').innerText()).includes('判断保留。'));
   await page.locator('summary').filter({hasText:'日別の保存'}).click();
+  const pendingCells=page.locator('#dailyCollection tr td:nth-child(4)');
+  assert.deepEqual(await pendingCells.allTextContents(),['2R（締切済み 1R）','0R']);
   assert.ok((await page.locator('#dailyCollection').innerText()).includes('未確認'));
   assert.ok((await page.locator('#gapNote').innerText()).includes('原因未確認 3R'));
   assert.ok((await page.locator('#stDiagnosticsNote').innerText()).includes('負のST（展示F等） 3R'));

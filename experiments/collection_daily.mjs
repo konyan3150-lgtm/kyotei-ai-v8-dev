@@ -2,7 +2,7 @@
 const close = value => Date.parse(String(value || '').replace(' ', 'T') + '+09:00');
 export function collectionDaily(records, {now = Date.now(), program, date, cancelled = {}} = {}) {
   const days = {};
-  const group = d => days[d] ||= {saved:0,preclose_saved:0,settled:0,pending:0,overdue:0,cancelled:0,excluded:0,invalid_time:0,closed_program_races:null,recorded_closed_races:null,unrecorded_closed_races:null,unrecorded:[]};
+  const group = d => days[d] ||= {saved:0,preclose_saved:0,settled:0,pending:0,pending_closed:0,overdue:0,cancelled:0,excluded:0,invalid_time:0,closed_program_races:null,recorded_closed_races:null,unrecorded_closed_races:null,unrecorded:[]};
   for (const r of Object.values(records || {})) {
     if (!/^\d{8}$/.test(String(r?.date))) continue;
     const g = group(r.date), deadline = close(r.closed_at), saved = Date.parse(r.saved_at);
@@ -12,7 +12,13 @@ export function collectionDaily(records, {now = Date.now(), program, date, cance
     if (r.cancelled) g.cancelled++;
     else if (r.excluded) g.excluded++;
     else if (r.outcome) g.settled++;
-    else {g.pending++; if (Number.isFinite(deadline) && now - deadline > 30*60000) g.overdue++;}
+    else {
+      g.pending++;
+      if (Number.isFinite(deadline) && deadline <= now) {
+        g.pending_closed++;
+        if (now - deadline > 30*60000) g.overdue++;
+      }
+    }
   }
   if (program?.programs?.stadiums && /^\d{8}$/.test(String(date))) {
     const g = group(date);g.closed_program_races=0;g.recorded_closed_races=0;

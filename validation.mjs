@@ -21,7 +21,7 @@ function render(){
   const d=data,s=status(d),connection=document.getElementById('connection');connection.textContent=s.text;connection.className='pill '+s.kind;
   document.getElementById('cohortNote').textContent=document.getElementById('cohort').value==='legacy'?'修復前の入力で保存した参考記録です。改善の判断には使いません。':`修復済み公式履歴：${d.input_provenance?.history_through||'確認中'}まで。以前の検証とは別集計。`;
   const time=d.health?.checked_at;document.getElementById('updated').textContent=time?'収集確認：'+new Date(time).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'収集時刻は未確認';
-  const counts=document.getElementById('counts');counts.replaceChildren();for(const [label,n] of [['保存',d.saved],['確定',d.settled],['結果待ち',d.pending],['中止',d.cancelled||0],['記録エラー',d.invalid||0],['変更履歴',d.realtime?.preserved_previous_snapshots||0]]){const c=element('div',null,'count');c.append(element('span',label),element('strong',String(n??0)));counts.append(c)}
+  const counts=document.getElementById('counts');counts.replaceChildren();for(const [label,n] of [['保存',d.saved],['確定',d.settled],['未確定',d.pending],['中止',d.cancelled||0],['記録エラー',d.invalid||0],['変更履歴',d.realtime?.preserved_previous_snapshots||0]]){const c=element('div',null,'count');c.append(element('span',label),element('strong',String(n??0)));counts.append(c)}
   document.getElementById('six').setAttribute('aria-pressed',String(!valueMode));document.getElementById('ev').setAttribute('aria-pressed',String(valueMode));
   const arms=valueMode?d.value_arms:d.arms,a=arms?.baseline||{},b=arms?.candidate||{},body=document.getElementById('comparison');body.replaceChildren();
   row(body,['購入対象',String((valueMode?a.bought_races:a.races)??0)+'R',String((valueMode?b.bought_races:b.races)??0)+'R']);
@@ -77,8 +77,8 @@ function renderShadowSelection(){
 }
 function renderDaily(){
  const body=document.getElementById('dailyCollection');body.replaceChildren();const report=data?.collection_daily;
- document.getElementById('dailyNote').textContent=report?'収集ジョブが確認した日別集計。未記録は番組との照合、結果待ちは保存済み記録の集計です。':'日別診断は次の収集更新後に表示します。以前の集計だけでは保存漏れを判定できません。';
- for(const [date,g] of Object.entries(report?.days||{}).sort(([a],[b])=>b.localeCompare(a)))row(body,[date.replace(/^(\d{4})(\d{2})(\d{2})$/,'$1/$2/$3'),`${g.preclose_saved}/${g.saved}R`,`${g.settled}R`,`${g.pending}R`,`${g.overdue}R`,g.unrecorded_closed_races==null?'未確認':`${g.unrecorded_closed_races}R`]);
+ document.getElementById('dailyNote').textContent=report?'未確定は保存済み記録の集計です。締切を過ぎて結果を待つ件数を内訳に表示します。':'日別診断は次の収集更新後に表示します。以前の集計だけでは保存漏れを判定できません。';
+ for(const [date,g] of Object.entries(report?.days||{}).sort(([a],[b])=>b.localeCompare(a)))row(body,[date.replace(/^(\d{4})(\d{2})(\d{2})$/,'$1/$2/$3'),`${g.preclose_saved}/${g.saved}R`,`${g.settled}R`,`${g.pending}R${Number.isInteger(g.pending_closed)?`（締切済み ${g.pending_closed}R）`:''}`,`${g.overdue}R`,g.unrecorded_closed_races==null?'未確認':`${g.unrecorded_closed_races}R`]);
  const labels={not_observed_unknown:'観測履歴なし・原因未確認',invalid_model_rows:'予測入力の艇数不足',snapshot_rejected:'保存条件外',revision_rejected:'更新の識別不一致',observed_without_capture:'観測あり・保存未確認'},gaps=data?.collection_gaps;
  document.getElementById('gapNote').textContent=gaps?'未記録の内訳：'+(Object.entries(gaps.reasons||{}).filter(([,n])=>n>0).map(([k,n])=>`${labels[k]||k} ${n}R`).join('／')||'今回の照合で未記録なし'):'未記録の原因は、診断開始後の観測履歴で照合します。';
 }
