@@ -90,6 +90,7 @@ export function settle(record,result) {
   }
   record.outcome={result:combo,amount,source:result.source||'Open API trifecta result',settled_at:new Date().toISOString(),metrics,value_metrics:valueMetrics};
   const calibrated=settleOddsCalibration(record);if(calibrated)record.outcome.odds_calibration=calibrated;
+  delete record.result_fetch_error;
   return true;
 }
 
