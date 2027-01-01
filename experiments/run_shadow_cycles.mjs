@@ -21,7 +21,12 @@ export async function collectCycles({collect,checkpoint,record,wait,now=()=>Date
     // Also preserve failure diagnostics and any freshly prepared official history.
     try{await checkpoint()}
     catch(e){checkpointFailed=true;attempt.checkpoint_error=String(e.message||e).slice(0,1000);state.status='checkpoint_failed';await record(state);break}
-    if(i+1<cycles&&now()-started+intervalMs<maxMs)await wait(intervalMs);else break;
+    const remaining = maxMs - (now() - started);
+    if (i + 1 >= cycles || intervalMs >= remaining) break;
+    // Space out the third pass after a successful capture, keeping failure retries prompt.
+    const thirdPassIntervalMs = intervalMs + 3 * 60_000;
+    const spaceThirdPass = i === 1 && successful > 0 && thirdPassIntervalMs < remaining;
+    await wait(spaceThirdPass ? thirdPassIntervalMs : intervalMs);
   }
   if(!successful||state.attempts.at(-1)?.status!=='success'||checkpointFailed)throw Error('Shadow collection incomplete: '+state.status);
   return state;
