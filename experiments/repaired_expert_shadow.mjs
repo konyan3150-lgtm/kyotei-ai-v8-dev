@@ -4,7 +4,7 @@ import {collectionDaily} from './collection_daily.mjs';
 import {oddsDiagnostics} from './odds_diagnostics.mjs';
 import {prepareOddsCalibration,captureOddsCalibration,settleOddsCalibration,oddsCalibrationReport} from './odds_calibration.mjs';
 import {analyzeShadowSelections} from '../selection-analysis.mjs';
-import {stReason,stDiagnostics,previewObservation,observeCapture,gapDiagnostics} from './collection_diagnostics.mjs';
+import {stReason,stDiagnostics,previewObservation,oddsTimingStatus,oddsObservationStatus,summarizeInputObservations,observeCapture,gapDiagnostics} from './collection_diagnostics.mjs';
 import {officialFallback} from './official_result_fallback.mjs';
 import fs from 'node:fs';
 import {calibrationReadiness} from './prospective_calibration.mjs';
@@ -56,7 +56,7 @@ export function snapshot({race,rows,expert,makeBets,date,stadium,number,now=new 
   if(!Number.isFinite(close)||saved>=close||close-saved>20*60000||String(race.date||'').replaceAll('-','')!==date)return null;
   if(race.result?.payouts?.trifecta?.length||expert.reconstructed||expert.version!==2)return null;
   const changed=adjust(rows,expert),baseline=allCombinations(rows),candidate=allCombinations(changed);
-  const oddsTime=Date.parse(odds?.fetched_at),fresh=Number.isFinite(oddsTime)&&oddsTime<=saved&&saved-oddsTime<=10*60000;
+  const fresh=oddsTimingStatus(odds,saved)==='eligible_time';
   for(const x of baseline){const [a,b,c]=x.combo.split('-');x.odds=fresh?Number(odds?.trifecta?.[a]?.[b]?.[c]||0):null;if(!(x.odds>0))x.odds=null}
   const valueArms=Object.fromEntries([['baseline',baseline],['candidate',candidate]].map(([arm,distribution])=>[arm,evTickets(distribution,baseline,fresh?odds.fetched_at:null,now.toISOString())]));
   return {policy:POLICY.version,input_state:observedInputs(race),value_arms:valueArms,date,stadium:String(stadium),race:String(number),saved_at:now.toISOString(),closed_at:race.closed_at,
@@ -155,8 +155,9 @@ export async function run() {
     const supplemented=applyPreclosePreview(race,previewRecord,new Date());
     observation.supplemented=supplemented;observation.final_st_reason=stReason(Array.from({length:6},(_,i)=>race.preview?.racers?.[String(i+1)]?.start_timing));
     const rows=engine.predictionRows(ctx,race,sid,n,date);if(rows.length!==6){observeCapture(inputObservations.records,k,observation,'invalid_model_rows');continue;}
-    const rec=snapshot({race,rows,expert:assess(race,rows),makeBets:engine.makeBets,date,stadium:sid,number:n,now:new Date(),
-      odds:String(odds.date)===date?odds.races?.[String(Number(sid))]?.[String(Number(n))]:null});
+    const raceOdds=String(odds.date)===date?odds.races?.[String(Number(sid))]?.[String(Number(n))]:null;
+    const rec=snapshot({race,rows,expert:assess(race,rows),makeBets:engine.makeBets,date,stadium:sid,number:n,now:new Date(),odds:raceOdds});
+    if(rec)observation.odds_capture_status=oddsObservationStatus({fileDate:odds.date,date,record:raceOdds,saved:Date.parse(rec.saved_at)});
     if(rec){rec.learning_inputs=captureLearningInputs({race,rows,date,stadium:sid,capturedAt:rec.saved_at,recent});rec.cohort=COHORT;const calibrated=captureOddsCalibration(rec,calibrationPrepared.model);if(calibrated)rec.odds_calibration_shadow=calibrated;const capped=oddsCapCapture(rec);if(capped)rec.odds_cap_shadow=capped;const finalOdds=finalOddsCapture(rec);if(finalOdds)rec.final_odds_shadow=finalOdds;const conservative=conservativeEvCapture(rec);if(conservative)rec.conservative_ev_shadow=conservative;const pick6=marketPick6Capture(rec,calibrationPrepared.model);if(pick6)rec.market_pick6_shadow=pick6;rec.variants=captureVariants({race,rows,makeBets:engine.makeBets,capturedAt:rec.saved_at});rec.cohort=COHORT;rec.input_provenance=verified.proof;rec.official_preview_at=supplemented?previewRecord.fetched_at:null;rec.original_exhibition_at=race.original_exhibition_captured_at||null;rec.collector_version='shadow-data-v3-learning-inputs';const accepted=collectRevision(current.records,k,rec,revisionRejections);observeCapture(inputObservations.records,k,observation,accepted?'captured':'revision_rejected');}
     else observeCapture(inputObservations.records,k,observation,'snapshot_rejected');
   }
@@ -208,7 +209,7 @@ export async function run() {
   report.race_selection=raceSelectionReport(all);
   report.selection_diagnostics=analyzeShadowSelections(Object.fromEntries(Object.entries(all).filter(([,r])=>!auditRecord(r).length)));
   report.collection_gaps=gapDiagnostics(report.collection_daily,inputObservations.records);
-  report.input_observations={date,observed_races:Object.keys(inputObservations.records).length,official_preview_status:Object.values(inputObservations.records).reduce((s,o)=>(s[o.official_preview_status]=(s[o.official_preview_status]||0)+1,s),{})};
+  report.input_observations=summarizeInputObservations(date,inputObservations.records);
   fs.writeFileSync(inputFile,JSON.stringify(inputObservations)+'\n');
   report.health.revision_rejections=revisionRejections;
   if(revisionRejections.length)report.health.status='needs_attention';
